@@ -343,23 +343,23 @@ const BOX=[['est','the …est','cheap → the cheapest'],['iest','the …iest','
 
 const QS=[
 ['Build it','animal | is | The blue whale | the biggest','The blue whale is the biggest animal.','🐋'],
-['Build it','the oldest | The castle | building | is','The castle is the oldest building.','🏰'],
-['Build it','in the world | the tallest | building | The Burj Khalifa | is','The Burj Khalifa is the tallest building in the world.',BURJ],
-['Build it','is | Gold | medal | the best','Gold is the best medal.','🥇'],
+['Build it','the oldest | The castle | building | is','The castle is the oldest building.','🏰',["The castle building is the oldest."]],
+['Build it','in the world | the tallest | building | The Burj Khalifa | is','The Burj Khalifa is the tallest building in the world.',BURJ,["The Burj Khalifa building is the tallest in the world.", "In the world the Burj Khalifa is the tallest building.", "In the world the tallest building is the Burj Khalifa."]],
+['Build it','is | Gold | medal | the best','Gold is the best medal.','🥇',["Gold medal is the best."]],
 ['Build it','home | the most comfortable | is | The villa','The villa is the most comfortable home.','🏡'],
-['Build it','question | This | the easiest | is','This is the easiest question.','😊'],
+['Build it','question | This | the easiest | is','This is the easiest question.','😊',["This question is the easiest."]],
 ['Build it','is | the coldest | Antarctica | place','Antarctica is the coldest place.','🧊'],
-['Build it','stone | is | the most expensive | The diamond','The diamond is the most expensive stone.','💎'],
+['Build it','stone | is | the most expensive | The diamond','The diamond is the most expensive stone.','💎',["The diamond stone is the most expensive."]],
 ['Build it','the slowest | animal | is | The turtle','The turtle is the slowest animal.','🐢'],
 ['Build it','the hottest | place | Death Valley | is','Death Valley is the hottest place.','🏜️'],
-['Build it','the worst | for a picnic | A stormy day | is | day','A stormy day is the worst day for a picnic.','⛈️'],
+['Build it','the worst | for a picnic | A stormy day | is | day','A stormy day is the worst day for a picnic.','⛈️',["For a picnic a stormy day is the worst day.", "For a picnic the worst day is a stormy day."]],
 ['Build it','land animal | The elephant | the heaviest | is','The elephant is the heaviest land animal.','🐘'],
 ['Build it','planet | the biggest | is | Jupiter','Jupiter is the biggest planet.','🪐'],
 ['Build it','fish | is | The shark | the most dangerous','The shark is the most dangerous fish.','🦈'],
 ['Build it','are | the prettiest | homes | The cave houses','The cave houses are the prettiest homes.','🪨'],
 ['Build it','the tallest | is | The giraffe | animal','The giraffe is the tallest animal.','🦒'],
 ['Build it','food | the best | Pizza | is','Pizza is the best food.','🍕'],
-['Build it','mountain | the highest | Everest | is','Everest is the highest mountain.','🏔️'],
+['Build it','mountain | the highest | Everest | is','Everest is the highest mountain.','🏔️',["Everest mountain is the highest."]],
 ['Build it','room | My bedroom | the nicest | is','My bedroom is the nicest room.','🛏️'],
 ['Build it','person | The clown | the funniest | is','The clown is the funniest person.','🤡']
 ];
@@ -499,7 +499,7 @@ if(M.ph==='p'){const v=M.v!==undefined?M.v:S.pool[M.i],cbx=M.cb?`<div class="cbk
  else h+=`${cbx}<div class="special">${v==='steal'?'🦊 Steal 5 points! From which team?':'🎁 Give 5 points to a friend team!'}</div><div class="pick">${S.teams.map((x,j)=>j===S.gTurn%S.nt?'':`<button style="--c:${x.c}" data-pick="${j}">${esc(x.n)}</button>`).join('')}</div>`;h+='</div></div>'}
 modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=M.v!==undefined?M.v:S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
 const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
-function okOrders(q){const t=q[1].split(' | '),idx=t.map((_,i)=>i);const C=perm(idx).find(p=>p.map(i=>t[i]).join(' ')+'.'===q[2]);if(!C)return[];const v=C.findIndex(i=>/^(is|are)$/.test(t[i]));if(v<1)return[C];return[C,[...C.slice(v+1),C[v],...C.slice(0,v)]]}
+function okOrders(q){const t=q[1].split(' | '),idx=t.map((_,i)=>i);const C=perm(idx).find(p=>p.map(i=>t[i]).join(' ')+'.'===q[2]);if(!C)return[];const v=C.findIndex(i=>/^(is|are)$/.test(t[i]));const out=v<1?[C]:[C,[...C.slice(v+1),C[v],...C.slice(0,v)]];const ex=(q[4]||[]).map(x=>x.toLowerCase());if(ex.length)perm(idx).forEach(p=>{if(ex.includes((p.map(i=>t[i]).join(' ')+'.').toLowerCase()))out.push(p)});return out}
 function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Pizza|Gold)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
 function drawBuild(){const w=$('#bwrap');if(!w||!M)return;const ch=(i,f)=>`<span class="chip" data-chip="${i}" data-from="${f}">${esc(M.toks[i])}</span>`;
 w.innerHTML=`<div class="bline" id="bline">${M.built.length?M.built.map(i=>ch(i,'line')).join(''):'<span class="bhint">Drag the words here</span>'}</div><div class="bbank" id="bbank">${M.toks.map((t,i)=>M.built.includes(i)?'':ch(i,'bank')).join('')}</div>`}

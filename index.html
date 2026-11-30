@@ -342,26 +342,26 @@ const WORDS=[['tall','the tallest','est'],['small','the smallest','est'],['fast'
 const BOX=[['est','the …est','cheap → the cheapest'],['iest','the …iest','pretty → the prettiest'],['dbl','double + est','fit → the fittest'],['most','the most …','modern → the most modern'],['irr','special','only 2 words!']];
 
 const QS=[
-['Build it',"the | in Turkey | longest | is | river | The Kızılırmak","The Kızılırmak is the longest river in Turkey.",'🏞️'],
+['Build it',"animal | is | The blue whale | the biggest","The blue whale is the biggest animal.",'🐋'],
 ['Build it',"February | the | month | is | of the year | shortest","February is the shortest month of the year.",'📅'],
+['Build it',"the oldest | The castle | building | is","The castle is the oldest building.",'🏰',["The castle building is the oldest."]],
 ['Build it',"the | most | difficult | subject | Math | is | for me","Math is the most difficult subject for me.",'📐'],
+['Build it',"the tallest | is | The giraffe | animal","The giraffe is the tallest animal.",'🦒'],
 ['Build it',"happiest | is | day | My birthday | of the year | the","My birthday is the happiest day of the year.",'🎂'],
 ['Build it',"the | in our class | is | Ali | runner | fastest","Ali is the fastest runner in our class.",'🏃'],
+['Build it',"is | Gold | medal | the best","Gold is the best medal.",'🥇',["Gold medal is the best."]],
 ['Build it',"are | the | Cats | pets | laziest","Cats are the laziest pets.",'🐱'],
-['Build it',"one of | is | the | in the world | busiest | Istanbul | cities","Istanbul is one of the busiest cities in the world.",'🌉'],
 ['Build it',"the | sport | Football | in Turkey | is | most | popular","Football is the most popular sport in Turkey.",'⚽'],
+['Build it',"land animal | The elephant | the heaviest | is","The elephant is the heaviest land animal.",'🐘'],
 ['Build it',"the | is | in my family | My grandmother | oldest | person","My grandmother is the oldest person in my family.",'👵'],
+['Build it',"in the world | the tallest | building | The Burj Khalifa | is","The Burj Khalifa is the tallest building in the world.",BURJ,["The Burj Khalifa building is the tallest in the world."]],
 ['Build it',"Monday | the | day | worst | is | of the week","Monday is the worst day of the week.",'😩'],
-['Build it',"the | in my bag | is | heaviest | thing | My English book","My English book is the heaviest thing in my bag.",'🎒'],
+['Build it',"food | the best | Pizza | is","Pizza is the best food.",'🍕'],
 ['Build it',"the | is | wettest | city | in Turkey | Rize","Rize is the wettest city in Turkey.",'🌧️'],
-['Build it',"are | the | Owls | birds | wisest","Owls are the wisest birds.",'🦉'],
+['Build it',"the slowest | animal | is | The turtle","The turtle is the slowest animal.",'🐢'],
+['Build it',"the | in Turkey | longest | is | river | The Kızılırmak","The Kızılırmak is the longest river in Turkey.",'🏞️'],
 ['Build it',"the | most | delicious | is | Baklava | dessert","Baklava is the most delicious dessert.",'🍰'],
-['Build it',"the | is | ride | scariest | The roller coaster | in the park","The roller coaster is the scariest ride in the park.",'🎢'],
-['Build it',"thinnest | is | the | book | This | in the library","This is the thinnest book in the library.",'📖',["This book is the thinnest in the library.", "In the library this book is the thinnest."]],
-['Build it',"the | is | in the zoo | animal | noisiest | The monkey","The monkey is the noisiest animal in the zoo.",'🐒'],
-['Build it',"one of | the | best | players | Messi | is | in the world","Messi is one of the best players in the world.",'🏆'],
-['Build it',"the | most | beautiful | season | Spring | is","Spring is the most beautiful season.",'🌸'],
-['Build it',"the | most | exciting | lesson | is | English | at school","English is the most exciting lesson at school.",'📚']
+['Build it',"the | most | beautiful | season | Spring | is","Spring is the most beautiful season.",'🌸']
 ];
 const QC={'Build it':'#0f766e','Change it':'#2d55e0','Choose':'#8b4fe8','Fix it':'#e5383b','Complete':'#ef8a17','Make a sentence':'#12a874','World quiz':'#0e8fb5','From the text':'#c2417e','Monday check':'#17203d'};
 const POOL=[5,5,5,10,10,10,10,10,15,15,15,15,20,20,20,'steal','steal','gift','star','star'];
@@ -454,7 +454,7 @@ return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swin
 <div class="boxes">${BOX.map(b=>`<div class="box ${sel!==null?'ready':''}" data-box="${b[0]}" style="--c:${RC[b[0]]}" role="button" tabindex="0"><h3>${b[1]}</h3><div class="ex">${b[2]}</div><div class="placed">${S.placed.filter(i=>WORDS[i][2]===b[0]).map(i=>`<span>${WORDS[i][1]}</span>`).join('')}</div></div>`).join('')}</div>
 ${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="skip">⏭ Skip turn</button><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
 const gameUI=()=>{const cur=S.gTurn%S.nt,t=S.teams[cur];
-return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swing':''}" style="--c:${t.c}">🎯 ${esc(t.n)}: pick a number! <small style="opacity:.8;font-size:.6em">Round ${Math.min(Math.floor(S.gTurn/S.nt)+1,Math.ceil(QS.length/S.nt))} / ${Math.ceil(QS.length/S.nt)}</small></div><div class="instr" style="margin:0">One speaker. 20 seconds. No help! 🤫</div></div>
+return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swing':''}" style="--c:${t.c}">🎯 ${esc(t.n)}: pick a number! <small style="opacity:.8;font-size:.6em">Round ${Math.min(Math.floor(S.gTurn/S.nt)+1,Math.ceil(QS.length/S.nt))} / ${Math.ceil(QS.length/S.nt)}</small></div><div class="instr" style="margin:0">One speaker. Beat the timer! No help! 🤫</div></div>
 <div class="grid20">${QS.map((q,i)=>{const u=S.used[i];if(u===undefined)return `<button class="tile" data-tile="${i}">${i+1}</button>`;if(u===-1)return `<button class="tile used miss" disabled>${i+1} ✗</button>`;return `<button class="tile used" style="--c:${S.teams[u].c}" disabled>${esc(S.teams[u].n)}</button>`}).join('')}</div>
 ${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="results">🏆 Results</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
 const S6=[
@@ -497,10 +497,10 @@ if(M.ph==='p'){const v=M.v!==undefined?M.v:S.pool[M.i],cbx=M.cb?`<div class="cbk
  else if(v==='star')h+=`<div class="special">🌟 Lucky star!</div><div class="pts">+${25+(M.cb?CB:0)}</div>${cbx}<div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
  else if(M.done)h+=`<div class="special">${M.done}</div>${cbx}<div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
  else h+=`${cbx}<div class="special">${v==='steal'?'🦊 Steal 5 points! From which team?':'🎁 Give 5 points to a friend team!'}</div><div class="pick">${S.teams.map((x,j)=>j===S.gTurn%S.nt?'':`<button style="--c:${x.c}" data-pick="${j}">${esc(x.n)}</button>`).join('')}</div>`;h+='</div></div>'}
-modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=M.v!==undefined?M.v:S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
+modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=M.v!==undefined?M.v:S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(q[1].split(' | ').length>=6?25:20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
 const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
 function okOrders(q){const t=q[1].split(' | '),idx=t.map((_,i)=>i),T=o=>(o.map(i=>t[i]).join(' ')+'.').toLowerCase();const C=perm(idx).find(p=>T(p)===q[2].toLowerCase());if(!C)return[];const v=C.findIndex(i=>/^(is|are)$/.test(t[i]));const out=v<1?[C]:[C,[...C.slice(v+1),C[v],...C.slice(0,v)]];out.slice().forEach(o=>{const l=o[o.length-1];if(/^(in|at|for) /.test(t[l]))out.push([l,...o.slice(0,-1)])});const ex=(q[4]||[]).map(x=>x.toLowerCase());if(ex.length)perm(idx).forEach(p=>{if(ex.includes(T(p)))out.push(p)});return out.map(T)}
-function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Cats|Owls|Math|Football|Baklava|Spring)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
+function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Pizza|Gold|Cats|Math|Football|Baklava|Spring)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
 function drawBuild(){const w=$('#bwrap');if(!w||!M)return;const ch=(i,f)=>`<span class="chip" data-chip="${i}" data-from="${f}">${esc(M.toks[i])}</span>`;
 w.innerHTML=`<div class="bline" id="bline">${M.built.length?M.built.map(i=>ch(i,'line')).join(''):'<span class="bhint">Drag the words here</span>'}</div><div class="bbank" id="bbank">${M.toks.map((t,i)=>M.built.includes(i)?'':ch(i,'bank')).join('')}</div>`}
 function ddPlace(i,col){if(DDW[i][1]===col){DD[i]=col;ddSel=null;rerender();toast('✅ '+DDW[i][0]+' → '+BOX.find(b=>b[0]===col)[1],'good')}else{ddSel=null;rerender();const c=document.querySelector(`[data-dd="${i}"]`);if(c)c.classList.add('bad');toast('❌ Not this house. Try again!','bad')}}

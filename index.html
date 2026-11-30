@@ -484,7 +484,10 @@ else{snap();S.sTurn++;SFX.bad();const w=document.querySelector(`[data-w="${i}"]`
 function modal(h){$('#mbox').innerHTML=`<button class="ghost mclose" data-m="x" aria-label="Close">✕</button>`+h;$('#ov').classList.add('on')}
 const closeM=()=>{$('#ov').classList.remove('on');clearTimers();M=null};
 const CB=10;
-function award(){const me=S.teams[S.gTurn%S.nt];let v=S.pool[M.i];const cb=S.gTurn>=S.nt&&me.s===0;if(cb&&v==='gift')v=15;M.v=v;M.cb=cb;if(typeof v==='number')me.s+=v+(cb?CB:0);if(v==='star')me.s+=25+(cb?CB:0);if(v==='steal'&&cb)me.s+=CB}
+function luck(){const me=S.teams[S.gTurn%S.nt],sc=S.teams.map(t=>t.s),mn=Math.min(...sc),mx=Math.max(...sc),free=S.pool.map((_,j)=>j).filter(j=>j!==M.i&&S.used[j]===undefined),sw=j=>{[S.pool[M.i],S.pool[j]]=[S.pool[j],S.pool[M.i]]};
+ if(S.gTurn>=S.nt&&me.s===mn&&mx-mn>=10&&S.pool[M.i]!=='steal'&&Math.random()<.6){const j=free.find(j=>S.pool[j]==='steal');if(j!==undefined)sw(j)}
+ else if(me.s===mx&&mx>mn&&S.pool[M.i]==='steal'&&Math.random()<.6){const j=free.find(j=>typeof S.pool[j]==='number');if(j!==undefined)sw(j)}}
+function award(){luck();const me=S.teams[S.gTurn%S.nt];let v=S.pool[M.i];const cb=S.gTurn>=S.nt&&me.s===0;if(cb&&v==='gift')v=15;M.v=v;M.cb=cb;if(typeof v==='number')me.s+=v+(cb?CB:0);if(v==='star')me.s+=25+(cb?CB:0);if(v==='steal'&&cb)me.s+=CB}
 function drawQ(){const q=QS[M.i],t=S.teams[S.gTurn%S.nt];
 let h=`<div class="row" style="margin:0"><span class="qtag" style="background:${QC[q[0]]}">${q[0]}</span><span class="qtag" style="background:${t.c}">${esc(t.n)}</span></div><div class="qtext">${q[0]==='Build it'&&M.ph==='q'?`<div id="bwrap"></div><div style="font-size:.5em;color:var(--mute);margin-top:10px">👆 Drag the words into the line. Then press Check.</div>`:q[0]==='Build it'?`<div class="chips">${q[1].split(' | ').map(w=>`<span>${w}</span>`).join('')}</div><div style="font-size:.55em;color:var(--mute);margin-top:12px">Put the words in order. Say the sentence.</div>`:q[1]}</div>`;
 if(M.ph==='q')h+=`<div><span class="timer" id="qt"></span></div><div class="row">${q[0]==='Build it'?'<button class="btn ok" data-m="check">✓ Check</button>':''}<button class="btn" data-m="show">Show answer</button></div>`;

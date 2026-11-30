@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,[contenteditable]:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
 .top{display:flex;align-items:center;gap:14px;background:var(--blue);color:#fff;padding:8px clamp(10px,2vw,24px)}
 .logo{font:700 clamp(20px,1.6vw,28px) Fredoka,Nunito,system-ui,sans-serif;white-space:nowrap}
-.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;visibility:hidden}body.teach .tabs{visibility:visible}.logo{cursor:pointer;user-select:none}
 .tabs button{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1vw,18px);min-height:44px}
 .tabs button.on{background:var(--yel);color:var(--ink)}
 .tabs b{opacity:.7;margin-right:6px}
@@ -264,7 +264,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 </head>
 <body>
 <header class="top">
-  <div class="logo">⭐ Superlatives</div>
+  <div class="logo" id="logo" title="Teacher menu">⭐ Superlatives</div>
   <nav class="tabs" id="tabs"></nav>
   <button class="ghost" data-act="mus" id="musbtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Music on or off">🎵 Music</button>
   <button class="ghost" data-act="snd" id="sndbtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Sound on or off">🔊 Sound</button>
@@ -491,7 +491,7 @@ function musAuto(){const quiz=st===4&&sl===0;if(quiz&&!musOn&&!musOff)musPlay();
 function render(){clearTimers();
 $('#tabs').innerHTML=ST.map((s,i)=>`<button class="${i===st?'on':''}" data-st="${i}"><b>${i+1}</b>${s[0]}</button>`).join('');
 $('#main').innerHTML=ST[st][1][sl]();$('#main').scrollTop=0;const f=$('#main').firstElementChild;if(f)f.classList.add('enter');lastScores=S.teams.map(t=>t.s);
-const n=ST[st][1].length;$('#where').textContent=`${ST[st][0]} · ${sl+1} / ${n}`;
+const n=ST[st][1].length;$('#where').textContent=document.body.classList.contains('teach')?`${ST[st][0]} · ${sl+1} / ${n}`:`${sl+1} / ${n}`;
 $('#prev').disabled=st===0&&sl===0;$('#next').disabled=st===ST.length-1&&sl===n-1;
 const on=$('.tabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});musAuto()}
 const go=d=>{const n=ST[st][1].length;if(d>0){if(sl<n-1)sl++;else if(st<ST.length-1){st++;sl=0}}else{if(sl>0)sl--;else if(st>0){st--;sl=ST[st][1].length-1}}sel=null;render()};
@@ -547,8 +547,9 @@ function results(){const r=S.teams.map(t=>t).sort((a,b)=>b.s-a.s);const md=['�
 modal(`<div class="stage go" style="min-height:min(70vh,640px)"><div class="spot"></div><div class="curt l"></div><div class="curt r"></div><div class="stagein" style="width:100%"><div class="trophy">🏆</div><div class="winner" style="--c:${w.c}">${tie?'It\'s a tie! 🤝':esc(w.n)+' win!'}</div><div class="rank">${r.map((t,i)=>`<div style="--c:${t.c};animation-delay:${1.6+i*.18}s">${md[r.filter(x=>x.s>t.s).length]} ${esc(t.n)}<b>${t.s}</b></div>`).join('')}</div><div class="row"><button class="btn" data-m="x">Close</button></div></div></div>`);
 SFX.drum();setTimeout(()=>{SFX.fanfare();party()},1450)}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-box]');if(!b)return;
+document.addEventListener('click',e=>{if(e.target.closest('#logo')){document.body.classList.toggle('teach');render();return}const b=e.target.closest('button,[data-box]');if(!b)return;
 if(b.dataset.st!==undefined){st=+b.dataset.st;sl=0;sel=null;render();return}
+
 if(b.id==='prev')return go(-1);if(b.id==='next')return go(1);
 if(b.dataset.show){const el=document.getElementById(b.dataset.show);if(el)el.classList.add('on');return}
 if(b.dataset.opt){const[id,k,c]=b.dataset.opt.split(',');const box=document.getElementById(id);if(!box)return;if(k===c){box.classList.add('on');toast('✅ Yes! Well done!','good')}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');toast('❌ Not this one. Try again!','bad')}return}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superlatives Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, friendly smart-board classroom tool for 6th graders; big type, short words.
+   IDEA: a picture book about homes that turns into a game board.
+   PICTURE: big home/world pictures in Look/Your-turn cards; the game grid and sort boxes are the picture.
+   COLOUR and TYPE: white + deep blue header, sunny yellow highlight, 5 team colours; Fredoka titles, Nunito text.
+   LAYOUT: top stage tabs, one slide at a time, big Prev/Next at the bottom, scoreboard on game screens. */
+:root{color-scheme:light;--bg:#f3f6ff;--card:#fff;--ink:#17203d;--mute:#5d6685;--line:#dbe2f4;--blue:#2d55e0;--blue2:#1c3db0;--yel:#ffc928;--pink:#ff4f7e;--green:#12a874;--red:#e5383b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 clamp(17px,1.35vw,24px)/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,[contenteditable]:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.top{display:flex;align-items:center;gap:14px;background:var(--blue);color:#fff;padding:8px clamp(10px,2vw,24px)}
+.logo{font:700 clamp(20px,1.6vw,28px) Fredoka,Nunito,system-ui,sans-serif;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(14px,1vw,18px);min-height:44px}
+.tabs button.on{background:var(--yel);color:var(--ink)}
+.tabs b{opacity:.7;margin-right:6px}
+main{flex:1;overflow:auto;padding:clamp(14px,2.2vw,36px);display:flex}
+.slide{margin:auto;width:100%;max-width:1320px}.enter{animation:in .35s ease}
+.center{text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-top:2px solid var(--line);padding:8px clamp(10px,2vw,24px)}
+.nav{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 22px;min-height:52px;font-size:clamp(17px,1.3vw,22px)}
+.nav:disabled{opacity:.25;cursor:default}
+.where{color:var(--mute);font-size:clamp(14px,1vw,18px);text-align:center}
+.ghost{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-size:clamp(14px,1vw,18px)}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,80px)}
+h2{font-size:clamp(28px,3vw,52px)}
+.instr{display:inline-flex;align-items:center;gap:.4em;flex-wrap:wrap;justify-content:center;background:var(--yel);border-radius:18px;padding:.35em .9em;font:600 clamp(22px,2.1vw,38px)/1.2 Fredoka,Nunito,system-ui,sans-serif;margin:.4em 0}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.25em .9em;font:600 clamp(16px,1.2vw,22px) Fredoka,Nunito,system-ui,sans-serif;margin-bottom:.6em}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:16px;padding:.55em 1.3em;min-height:56px;font-size:clamp(18px,1.5vw,28px);font-weight:900;box-shadow:0 5px 0 var(--blue2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue2)}
+.btn.alt{background:var(--pink);box-shadow:0 5px 0 #c42a55}
+.btn.ok{background:var(--green);box-shadow:0 5px 0 #0b7a54}
+.btn.no{background:var(--red);box-shadow:0 5px 0 #a8191c}
+.btn.light{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.ans{display:none}.on .ans{display:inline}.on .gap{display:none}
+.on .ans.blk{display:block}
+.on>.btn[data-show]{display:none}
+.gap{color:var(--mute);letter-spacing:.05em}
+mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
+.pics{font-size:clamp(70px,9vw,150px);line-height:1.1;display:flex;justify-content:center;gap:.25em;margin:.1em 0 .2em}
+.big{font-size:clamp(30px,3.4vw,58px);font-weight:900;line-height:1.2;text-wrap:balance}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:18px}
+.homes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0}
+.home{background:#fff;border-radius:22px;padding:14px 8px;box-shadow:0 6px 0 var(--line)}
+.home span{display:block;font-size:clamp(56px,6.5vw,110px);line-height:1.1}
+.home b{font-size:clamp(18px,1.5vw,26px)}
+.trio.opts{margin:20px auto 6px;max-width:1100px}.opt{position:relative;background:#fff;border-radius:24px;padding:18px 8px 12px;box-shadow:0 6px 0 var(--line);transition:.25s}.opt i{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font:700 26px/44px Fredoka,Nunito,sans-serif;font-style:normal}.on .opt.win{box-shadow:0 0 0 6px var(--green),0 6px 0 var(--line);transform:scale(1.05)}.on .opt:not(.win){opacity:.4}
+.opt{border:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.opt span{display:block;font-size:clamp(56px,6.5vw,110px);line-height:1.15}.opt b{font-size:clamp(17px,1.4vw,25px)}
+.opt.sm{padding:10px 4px 8px;border-radius:18px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt.sm span{font-size:clamp(46px,5vw,92px)}
+.opt:hover{transform:translateY(-3px)}
+.opt.bad{background:#ffe3e6!important;box-shadow:0 0 0 5px var(--red),0 6px 0 var(--line)!important;animation:shake .45s;position:relative}
+.opt.bad::after{content:'✗';position:absolute;top:4px;right:12px;color:var(--red);font:700 clamp(28px,2.6vw,46px) Fredoka,Nunito,sans-serif}
+.on .opt.win{background:#e4f8ee;position:relative}
+.on .opt.win::after{content:'✓';position:absolute;top:4px;right:12px;color:var(--green);font:700 clamp(28px,2.6vw,46px) Fredoka,Nunito,sans-serif}
+.on .opt{pointer-events:none}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.moregrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
+.mc{border:3px solid var(--line);background:#fff;border-radius:18px;padding:10px 8px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;justify-content:center}
+.mc .ma{font-size:clamp(18px,1.6vw,28px);font-weight:900}
+.mc .mb{font:700 clamp(20px,1.8vw,32px) Fredoka,Nunito,sans-serif;color:var(--c)}
+.mc .wd{display:none}.mc.on .wd{display:inline}.mc.on .q{display:none}.mc .q{color:var(--mute)}
+.mc.on{border-color:var(--c)}
+.mc small{font-size:.6em;color:var(--mute)}
+@media(max-width:700px){.moregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.isvg{height:1.25em;width:auto;display:inline-block;vertical-align:bottom}
+.tf{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.tfc{border-radius:24px;padding:20px 34px;color:#fff;font:700 clamp(30px,3.2vw,56px)/1.15 Fredoka,Nunito,system-ui,sans-serif}
+.verdict{font:700 clamp(36px,4vw,70px) Fredoka,Nunito,system-ui,sans-serif}
+.verdict.t{color:var(--green)}.verdict.f{color:var(--red)}
+.fix{display:block;font-size:clamp(22px,2vw,36px);color:var(--mute);margin-top:6px}
+.rulehead{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:18px}
+.formula{font:700 clamp(26px,2.6vw,46px) Fredoka,Nunito,system-ui,sans-serif;background:#fff;border:4px dashed var(--c);border-radius:18px;padding:.15em .6em}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:clamp(20px,1.8vw,32px)}
+.ladder span{background:#fff;border-radius:12px;padding:.1em .5em;box-shadow:0 3px 0 var(--line)}
+.ladder i{font-style:normal;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.card{background:#fff;border-radius:28px;padding:clamp(14px,2vw,28px);box-shadow:0 8px 0 var(--line);text-align:center;position:relative}
+.tag{position:absolute;top:-16px;left:22px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;font:600 clamp(16px,1.3vw,24px) Fredoka,Nunito,system-ui,sans-serif}
+.card.turn .tag{background:var(--pink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.trio div span{display:block;font-size:clamp(50px,5.6vw,100px);line-height:1.15}
+.trio div b{font-size:clamp(16px,1.3vw,24px)}
+.adj{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:.1em .7em;font:600 clamp(20px,1.8vw,32px) Fredoka,Nunito,system-ui,sans-serif}
+.sent{font-size:clamp(24px,2.3vw,42px);font-weight:900;margin-top:12px;line-height:1.25}
+.card .btn{margin-top:14px}
+.mist{display:grid;gap:14px;margin-top:16px}
+.mrow{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:12px 20px;box-shadow:0 5px 0 var(--line);font-size:clamp(22px,2.1vw,38px);font-weight:900;flex-wrap:wrap}
+.mrow .w{color:var(--red)}
+.on .w{opacity:.55}
+.mrow .btn{margin-left:auto;min-height:48px}
+.vocab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+.vc{border:0;background:#fff;border-radius:24px;padding:16px 8px;box-shadow:0 6px 0 var(--line);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vc .pic{font-size:clamp(60px,6.5vw,110px);line-height:1}
+.vc svg{width:clamp(80px,8vw,130px);height:auto}
+.vc .wd{font:700 clamp(24px,2.2vw,40px) Fredoka,Nunito,system-ui,sans-serif;visibility:hidden}
+.vc.on .wd{visibility:visible}
+.vc .q{color:var(--mute);font-size:clamp(28px,2.4vw,44px)}.vc.on .q{display:none}
+.timer{font:700 clamp(40px,4vw,72px) Fredoka,Nunito,system-ui,sans-serif;min-width:3.2em;display:inline-block}
+.timer:empty{display:none}.timer.end{color:var(--pink);animation:pulse .6s 3}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.passage{background:#fff;border-radius:24px;box-shadow:0 8px 0 var(--line);font-size:clamp(17px,1.32vw,24px);font-weight:700;line-height:1.5;margin-top:14px;overflow:hidden;border:3px solid var(--line)}
+.passage h3{font-size:clamp(26px,2.2vw,40px);margin:4px 0 10px}
+.passage p{margin:0 0 .7em}
+.bbar{display:flex;align-items:center;gap:8px;background:#eaf4ff;padding:10px 18px;border-bottom:3px solid var(--line)}
+.bd{width:13px;height:13px;border-radius:50%;background:#ff8a80}.bd:nth-child(2){background:#ffd166}.bd:nth-child(3){background:#7bd389}
+.burl{margin-left:12px;flex:1;background:#fff;border-radius:10px;padding:3px 14px;font-size:clamp(13px,.9vw,17px);color:var(--mute)}
+.barticle{padding:clamp(14px,1.6vw,28px) clamp(18px,2.4vw,40px);overflow:hidden}
+.bmeta{display:flex;align-items:center;gap:12px;font-size:clamp(13px,.95vw,17px);line-height:1.2}
+.bmeta small{color:var(--mute)}.bava svg{width:44px;height:44px;display:block}
+.blike{margin-left:auto;color:var(--pink);font-weight:900}
+.blead{font-weight:900;color:#0f4f4a}
+.bph{margin:0;background:#fff;padding:8px 8px 0;box-shadow:0 4px 12px rgba(20,30,60,.22);border:1px solid #e3e7f0;width:clamp(130px,11vw,210px)}
+.bph.r{float:right;clear:right;margin:4px 0 12px 26px}.bph.l{float:left;clear:left;margin:4px 26px 12px 0}
+.bimg{height:clamp(110px,9vw,180px);background:linear-gradient(#bfe0fb,#eef7ff 70%,#f6efe0);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.bimg svg{height:88%;width:auto;max-width:100%}.bimg img{width:100%;height:100%;object-fit:cover;display:block}
+.bph figcaption{font:italic 800 clamp(15px,1.1vw,21px)/1 Nunito,sans-serif;text-align:center;padding:7px 0 9px}
+.bfav{clear:both;position:relative;background:#fff1ee;border-radius:16px;padding:44px 18px 14px;overflow:hidden}
+.bfav p{margin:0;font-weight:900}.bfav .bph{margin-top:-30px}
+.bstick{position:absolute;left:16px;top:10px;background:var(--pink);color:#fff;font:600 clamp(14px,1vw,19px) Fredoka,Nunito,sans-serif;border-radius:10px;padding:2px 12px;transform:rotate(-4deg)}
+.on .sl{background:var(--yel);border-radius:8px;padding:0 .15em;box-shadow:0 0 0 2px var(--yel)}
+.tbl{width:100%;border-collapse:separate;border-spacing:8px;margin-top:10px}
+.tbl th{font:600 clamp(18px,1.5vw,28px) Fredoka,Nunito,system-ui,sans-serif;color:#fff;border-radius:14px;padding:10px}
+.tbl td{background:#fff;border-radius:14px;padding:10px;font-size:clamp(20px,1.7vw,30px);font-weight:900;text-align:center;vertical-align:top;height:2.2em}
+.split{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.turnbox{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;border-radius:20px;padding:10px 22px;font:600 clamp(22px,2vw,36px) Fredoka,Nunito,system-ui,sans-serif}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0;min-height:60px}
+.word{border:3px solid var(--line);background:#fff;border-radius:14px;padding:.2em .7em;min-height:50px;font-size:clamp(18px,1.45vw,28px);font-weight:900;box-shadow:0 5px 0 var(--line);transition:transform .12s}
+.word.sel{border-color:var(--blue);background:#e5ecff;transform:translateY(-5px) scale(1.06);box-shadow:0 8px 0 #b8c7f5}
+.word.bad{animation:shake .45s;border-color:var(--red)}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.box{border:4px dashed var(--c);background:#fff;background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:22px;padding:10px;min-height:140px;text-align:center;transition:transform .15s}
+.box.ready{border-style:solid;cursor:pointer;animation:glow 1.2s infinite}
+@keyframes glow{50%{transform:translateY(-4px)}}
+.box h3{font-size:clamp(22px,2vw,36px);color:var(--c)}
+.box .ex{font-size:clamp(14px,1.05vw,19px);color:var(--mute);margin:.2em 0 .5em}
+.placed{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.placed span{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-size:clamp(15px,1.15vw,21px);animation:in .3s}
+.scores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.team{background:#fff;border-radius:18px;border-top:10px solid var(--c);padding:8px 10px 10px;text-align:center;box-shadow:0 5px 0 var(--line);transition:transform .2s}
+.team.cur{transform:translateY(-6px);box-shadow:0 0 0 4px var(--c),0 10px 0 var(--line)}
+.tname{font-size:clamp(17px,1.4vw,26px);font-weight:900;outline:none;border-radius:6px}
+.tscore{font:700 clamp(30px,2.8vw,52px)/1.1 Fredoka,Nunito,system-ui,sans-serif;color:var(--c)}
+.adjb{display:flex;gap:6px;justify-content:center}
+.adjb button{border:2px solid var(--line);background:#fff;border-radius:10px;width:44px;height:36px;font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.grid20{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,16px);margin-top:14px}
+.tile{border:0;border-radius:20px;min-height:clamp(66px,9vh,120px);background:linear-gradient(160deg,#3d66f0,#2446c4);color:#fff;font:700 clamp(34px,3.4vw,62px) Fredoka,Nunito,system-ui,sans-serif;box-shadow:0 7px 0 #172f8a;transition:transform .1s}
+.tile:hover{transform:translateY(-3px)}
+.tile.used{background:var(--c);box-shadow:0 7px 0 rgba(0,0,0,.18);font-size:clamp(16px,1.3vw,24px);cursor:default;opacity:.9}
+.tile.miss{background:#cfd6e8;color:var(--mute);box-shadow:0 7px 0 #b3bcd3}
+.ov{position:fixed;inset:0;background:rgba(14,20,48,.62);display:none;place-items:center;z-index:50;padding:16px}
+.ov.on{display:grid}
+.mbox{background:#fff;border-radius:30px;width:min(1050px,96vw);max-height:94vh;overflow:auto;padding:clamp(20px,3vw,48px);text-align:center;position:relative;animation:pop .3s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.mclose{position:absolute;top:14px;right:14px}
+.qtag{display:inline-block;border-radius:999px;padding:4px 18px;color:#fff;font:600 clamp(18px,1.5vw,26px) Fredoka,Nunito,system-ui,sans-serif}
+.qtext{font-size:clamp(30px,3.4vw,62px);font-weight:900;line-height:1.2;margin:18px 0;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.chips span{background:#e9fbf6;border:3px solid #0f766e;border-radius:14px;padding:.1em .5em}
+.bline{min-height:90px;border:4px dashed #0f766e;border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;background:#f4fffb;transition:.2s}
+.bline.good{border-style:solid;border-color:var(--green);background:#e4f8ee}.bline.bad{border-color:var(--red);background:#ffe8eb;animation:shake .45s}
+.bbank{min-height:80px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:16px}
+.bhint{color:var(--mute);font-size:.6em}
+.chip{display:inline-block;background:#e9fbf6;border:3px solid #0f766e;border-radius:14px;padding:.1em .5em;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:900}
+.ddbank{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:18px 0;min-height:70px;padding:14px;border:3px dashed var(--line);border-radius:20px;background:#fff;position:relative}
+.ddcount{position:absolute;right:14px;bottom:8px;color:var(--mute);font-size:clamp(14px,1vw,18px)}
+.ddchip{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.25em .7em;font-size:clamp(20px,1.7vw,30px);font-weight:900;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 var(--line)}
+.ddchip.sel{border-color:var(--blue);background:#e5ecff;transform:translateY(-4px)}
+.ddchip.bad{animation:shake .45s;border-color:var(--red)}
+.ddcols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr 1fr;gap:12px}
+.ddcol{border:4px dashed var(--c);border-radius:20px;overflow:hidden;background:#fff;min-height:260px;transition:transform .15s}
+.ddcol.hov,.ddcol.ready{border-style:solid;transform:translateY(-4px)}
+.ddhead{background:var(--c);color:#fff;text-align:center;font:600 clamp(20px,1.8vw,32px) Fredoka,Nunito,sans-serif;padding:8px}
+.ddbody{display:flex;flex-direction:column;gap:8px;padding:10px;align-items:stretch}
+.ddin{background:var(--c);color:#fff;border-radius:12px;padding:6px 8px;text-align:center;font-size:clamp(17px,1.4vw,26px);font-weight:900;animation:in .3s}
+@media(max-width:900px){.ddcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qans{font:700 clamp(30px,3.2vw,58px)/1.2 Fredoka,Nunito,system-ui,sans-serif;color:var(--green);margin:8px 0 18px}
+.pts{font:700 clamp(90px,11vw,200px)/1 Fredoka,Nunito,system-ui,sans-serif;color:var(--blue);animation:pop .5s}
+.special{font:700 clamp(32px,3.4vw,60px) Fredoka,Nunito,system-ui,sans-serif;margin:10px 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pick button{border:0;border-radius:14px;padding:12px 20px;color:#fff;background:var(--c);font-weight:900;min-height:52px;font-size:clamp(18px,1.4vw,26px)}
+.rank{display:grid;gap:10px;margin:16px auto 0;max-width:640px}
+.rank div{display:flex;align-items:center;gap:14px;background:var(--bg);border-left:12px solid var(--c);border-radius:16px;padding:10px 18px;font-size:clamp(22px,2vw,36px);font-weight:900}
+.rank div b{margin-left:auto;font-family:Fredoka,Nunito,system-ui,sans-serif}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+.sumc{background:#fff;border-radius:22px;border-top:10px solid var(--c);padding:16px 10px;box-shadow:0 6px 0 var(--line);text-align:center}
+.sumc h3{color:var(--c);font-size:clamp(20px,1.8vw,32px);margin-bottom:8px}
+.sumc p{margin:2px 0;font-size:clamp(17px,1.4vw,25px)}
+.hidebox{visibility:hidden}.on .hidebox{visibility:visible}
+.on>.row>.btn[data-show]{display:none}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:18px;padding:14px 28px;font-size:clamp(20px,1.8vw,32px);font-weight:900;opacity:0;pointer-events:none;transition:.25s;z-index:60;text-align:center;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.good{background:var(--green)}#toast.bad{background:var(--red)}
+@media(max-width:900px){.boxes,.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.vocab,.homes{grid-template-columns:repeat(3,minmax(0,1fr))}.passage{column-count:1}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.scores{grid-template-columns:repeat(3,minmax(0,1fr))}.grid20{grid-template-columns:repeat(4,minmax(0,1fr))}.boxes,.sum,.vocab,.homes{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{display:none}.tbl{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">⭐ Superlatives</div>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="ghost" data-act="fs" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Full screen">⛶ Full screen</button>
+</header>
+<main id="main"></main>
+<footer class="bar">
+  <button class="nav" id="prev">◀ Back</button>
+  <div class="where" id="where"></div>
+  <button class="nav" id="next">Next ▶</button>
+</footer>
+<div class="ov" id="ov"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+{
+const TEAMS=[['Lions','#e5383b'],['Sharks','#2d55e0'],['Eagles','#ef8a17'],['Rockets','#8b4fe8'],['Stars','#12a874']];
+const RC={est:'#2d55e0',iest:'#ff4f7e',dbl:'#ef8a17',most:'#8b4fe8',irr:'#12a874'};
+
+const SVG={
+roof:'<svg viewBox="0 0 120 110"><rect x="22" y="52" width="76" height="52" rx="4" fill="#f3e1c2" stroke="#17203d" stroke-width="4"/><path d="M10 56 60 14l50 42Z" fill="#ff4f7e" stroke="#17203d" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="74" width="20" height="30" fill="#8a5a33" stroke="#17203d" stroke-width="4"/><path d="M60 0v8" stroke="#ff4f7e" stroke-width="5"/><path d="m52 4 8-8 8 8" fill="none" stroke="#ff4f7e" stroke-width="5" stroke-linecap="round" transform="translate(0 6) rotate(180 60 2)"/></svg>',
+floor:'<svg viewBox="0 0 120 120"><rect x="30" y="8" width="60" height="106" rx="4" fill="#dfe7ff" stroke="#17203d" stroke-width="4"/><rect x="30" y="45" width="60" height="33" fill="#ffc928" stroke="#17203d" stroke-width="4"/><g fill="#17203d"><rect x="40" y="18" width="12" height="14" rx="2"/><rect x="68" y="18" width="12" height="14" rx="2"/><rect x="40" y="55" width="12" height="14" rx="2"/><rect x="68" y="55" width="12" height="14" rx="2"/><rect x="40" y="88" width="12" height="14" rx="2"/><rect x="68" y="88" width="12" height="14" rx="2"/></g><text x="100" y="68" font-family="Fredoka,sans-serif" font-size="22" fill="#17203d">2</text></svg>',
+cave:'<svg viewBox="0 0 120 110"><path d="M6 104 30 30q14-24 30-24t30 24l24 74Z" fill="#d9a46b" stroke="#17203d" stroke-width="4" stroke-linejoin="round"/><path d="M42 104V74q0-18 18-18t18 18v30Z" fill="#3a2a1c" stroke="#17203d" stroke-width="4"/><circle cx="60" cy="34" r="7" fill="#3a2a1c"/></svg>'
+};
+
+const SKY='<svg class="isvg" viewBox="0 0 100 130" aria-label="skyscraper"><defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#9fd0f5"/><stop offset=".55" stop-color="#5a9be0"/><stop offset="1" stop-color="#2f5fb0"/></linearGradient></defs><rect x="8" y="122" width="84" height="8" rx="2" fill="#c9d3e6"/><path d="M50 4V16" stroke="#17203d" stroke-width="2.5"/><path d="M33 22 50 14 67 22V122H33Z" fill="url(#sk)" stroke="#17203d" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 32H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 41H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 50H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 59H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 68H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 77H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 86H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 95H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 104H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M36 113H64" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/><path d="M43 24V120M50 20V120M57 24V120" stroke="#17203d" stroke-opacity=".25" stroke-width="1.2"/><rect x="45" y="108" width="10" height="14" fill="#17203d"/></svg>';
+const IGLOO='<svg class="isvg" viewBox="0 0 130 100" style="height:1em" aria-label="igloo"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe3f7"/></linearGradient></defs><ellipse cx="65" cy="94" rx="62" ry="6" fill="#dff1fb"/><path d="M10 92A55 55 0 0 1 120 92Z" fill="url(#ig)" stroke="#17203d" stroke-width="2.4" stroke-linejoin="round"/><clipPath id="igc"><path d="M10 92A55 55 0 0 1 120 92Z"/></clipPath><path clip-path="url(#igc)" d="M8 72H122M8 55H122M8 42H122M40 92V72M75 92V72M55 72V55M90 72V55M48 55V42M72 55V42" stroke="#8cc4e6" stroke-width="2"/><path d="M84 92V78A13 13 0 0 1 110 78V92Z" fill="#2b4f78" stroke="#17203d" stroke-width="2.4"/></svg>';
+const BURJ='<svg class="isvg" viewBox="0 0 100 130" aria-label="Burj Khalifa"><defs><linearGradient id="bk" x1="0" x2="1"><stop offset="0" stop-color="#e9eef8"/><stop offset=".5" stop-color="#b9c6de"/><stop offset="1" stop-color="#7d8fb3"/></linearGradient></defs><rect x="0" y="122" width="100" height="8" rx="2" fill="#e7d3a8"/><path d="M50 2L51.5 20 53 34 55.5 34 56.5 50 59.5 50 60.5 66 64 66 65 84 69 84 70 102 74 102 75 122H25L26 102 30 102 31 84 35 84 36 66 39.5 66 40.5 50 43.5 50 44.5 34 47 34 48.5 20Z" fill="url(#bk)" stroke="#17203d" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 22V120" stroke="#fff" stroke-width="1.5" opacity=".8"/></svg>';
+const WARM=[
+['Which animal is the fastest?',[['🐎','a horse'],['🐆','a cheetah'],['🐇','a rabbit']],1,'The cheetah is <mark>the fastest</mark>.'],
+['Which animal is the biggest?',[['🐘','an elephant'],['🦒','a giraffe'],['🐋','a blue whale']],2,'The blue whale is <mark>the biggest</mark>.'],
+['Which city is the coldest in winter?',[['🏖️','Antalya'],['🌊','İzmir'],['❄️','Erzurum']],2,'Erzurum is <mark>the coldest</mark>.'],
+['Which building is the tallest?',[['🏠','a house'],['🏢','an apartment building'],[BURJ,'the Burj Khalifa (Dubai)']],2,'The Burj Khalifa is <mark>the tallest</mark> building in the world. It is 828 metres tall!'],
+['Which home is the most comfortable?',[['⛺','a tent'],['🏡','a villa'],['🛖','a hut']],1,'A villa is <mark>the most comfortable</mark>.'],
+['Which planet is the biggest?',[['🌍','Earth'],['🔴','Mars'],['🪐','Jupiter']],2,'Jupiter is <mark>the biggest</mark>.'],
+['Which is the hottest?',[['☕','tea'],['☀️','the Sun'],['🔥','a fire']],1,'The Sun is <mark>the hottest</mark>.'],
+['Which animal is the most dangerous?',[['🐰','a rabbit'],['🐶','a dog'],['🦈','a shark']],2,'The shark is <mark>the most dangerous</mark>.']
+];
+const QF=[['cold','the coldest'],['funny','the funniest'],['thin','the thinnest'],['dangerous','the most dangerous'],['bad','the worst'],['long','the longest']];
+
+const RULES=[
+{k:'est',more:[['small','the smallest'],['long','the longest'],['cheap','the cheapest'],['nice','the nicest <small>(+st)</small>']],n:'Short words',f:'the + adj + est',lad:['tall','taller','the tallest'],
+ look:{t:[['🏠','a house'],['🏢','a building'],[SKY,'a skyscraper']],a:'tall',s:['The skyscraper is ','the tallest','.']},
+ turn:{t:[[SKY,'a skyscraper'],['🏠','a cottage'],['🏰','a castle']],c:2,a:'old',s:['The castle is ','the oldest','.']}},
+{k:'iest',more:[['happy','the happiest'],['funny','the funniest'],['heavy','the heaviest'],['busy','the busiest']],n:'Words ending in -y',f:'y → the …iest',lad:['easy','easier','the easiest'],
+ look:{t:[['🛖','a hut'],['🏠','a house'],['🏡','a villa']],a:'pretty',s:['The villa is ','the prettiest','.']},
+ turn:{t:[['😊','1 + 1'],['🤔','12 × 12'],['😵','357 × 89']],c:0,a:'easy',s:['1 + 1 is ','the easiest','.']}},
+{k:'dbl',more:[['thin','the thinnest'],['sad','the saddest'],['wet','the wettest'],['fit','the fittest']],n:'Double the letter',f:'big → the biggest',lad:['big','bigger','the biggest'],
+ look:{t:[['🛖','a hut'],['🏠','a house'],['🏰','a castle']],a:'big',s:['The castle is ','the biggest','.']},
+ turn:{t:[['🧊','Antarctica'],['🏙️','Ankara'],['🏜️','Death Valley']],c:2,a:'hot',s:['Death Valley is ','the hottest','.']}},
+{k:'most',more:[['beautiful','the most beautiful'],['interesting','the most interesting'],['dangerous','the most dangerous'],['famous','the most famous']],n:'Long words',f:'the most + adj',lad:['comfortable','more comfortable','the most comfortable'],
+ look:{t:[['⛺','a tent'],['🛖','a hut'],['🏡','a villa']],a:'comfortable',s:['The villa is ','the most comfortable','.']},
+ turn:{t:[['🚲','a bike'],['🚗','a car'],['✈️','a plane']],c:2,a:'expensive',s:['The plane is ','the most expensive','.']}},
+{k:'irr',more:[['Pizza is ___ food! (good)','the best'],['Monday is ___ day! (bad)','the worst'],['This is ___ film! (bad)','the worst'],['My mum makes ___ börek! (good)','the best']],n:'Special words',f:'good · bad',lad:['good','better','the best','·','bad','worse','the worst'],
+ look:{t:[['🥉','bronze'],['🥈','silver'],['🥇','gold']],a:'good',s:['Gold is ','the best','.']},
+ turn:{t:[['☀️','a sunny day'],['🌧️','a rainy day'],['⛈️','a stormy day']],c:2,a:'bad',s:['A stormy day is ','the worst',' for a picnic.']}}
+];
+
+const MIST=[
+['The castle is oldest.','The castle is <mark>the oldest</mark>.'],
+['The villa is the most big.','The villa is <mark>the biggest</mark>.'],
+['It is the beautifulest house.','It is <mark>the most beautiful</mark> house.'],
+['Gold is the goodest.','Gold is <mark>the best</mark>.']
+];
+
+const VOCAB=[['svg','roof'],['svg','floor'],['svg','cave'],['🏘️','town'],['📏','metre']];
+
+const PICS={"w": "<svg viewBox=\"0 0 120 100\"><rect x=\"2\" y=\"30\" width=\"44\" height=\"64\" fill=\"#e8dcc5\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"74\" y=\"30\" width=\"44\" height=\"64\" fill=\"#e8dcc5\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"46\" y=\"40\" width=\"28\" height=\"54\" fill=\"#e5383b\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><path d=\"M44 42 60 26 76 42Z\" fill=\"#7a2e2e\" stroke=\"#1b2340\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><rect x=\"54\" y=\"70\" width=\"12\" height=\"24\" fill=\"#2a3b66\"/><rect x=\"53\" y=\"48\" width=\"14\" height=\"12\" fill=\"#cfe8ff\" stroke=\"#1b2340\" stroke-width=\"2\"/><g fill=\"#9fb3cf\"><rect x=\"10\" y=\"42\" width=\"12\" height=\"12\"/><rect x=\"28\" y=\"42\" width=\"12\" height=\"12\"/><rect x=\"82\" y=\"42\" width=\"12\" height=\"12\"/><rect x=\"100\" y=\"42\" width=\"12\" height=\"12\"/></g></svg>", "k": "<svg viewBox=\"0 0 120 100\"><path d=\"M4 94h112\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"8\" y=\"50\" width=\"36\" height=\"44\" fill=\"#d8a46a\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"42\" y=\"40\" width=\"38\" height=\"54\" fill=\"#e6b57c\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"78\" y=\"54\" width=\"34\" height=\"40\" fill=\"#d39a5e\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><g stroke=\"#6b3f1d\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M56 40V12M68 40V12M56 18h12M56 26h12M56 34h12\"/></g><rect x=\"56\" y=\"38\" width=\"12\" height=\"4\" fill=\"#3a2a1c\"/><rect x=\"20\" y=\"48\" width=\"12\" height=\"4\" fill=\"#3a2a1c\"/></svg>", "r": "<svg viewBox=\"0 0 120 100\"><path d=\"M0 84q30-10 60 0t60 0v16H0Z\" fill=\"#fff\" stroke=\"#1b2340\" stroke-width=\"2\"/><rect x=\"14\" y=\"48\" width=\"48\" height=\"36\" fill=\"#b5763f\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><path d=\"M8 50 38 26 68 50Z\" fill=\"#fff\" stroke=\"#1b2340\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><rect x=\"32\" y=\"62\" width=\"12\" height=\"22\" fill=\"#2a3b66\"/><g fill=\"#cfe8ff\" stroke=\"#1b2340\" stroke-width=\"1\"><circle cx=\"20\" cy=\"12\" r=\"2.4\"/><circle cx=\"50\" cy=\"8\" r=\"2\"/><circle cx=\"74\" cy=\"20\" r=\"2.4\"/><circle cx=\"8\" cy=\"30\" r=\"2\"/></g><rect x=\"90\" y=\"18\" width=\"12\" height=\"62\" rx=\"6\" fill=\"#fff\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"80\" r=\"9\" fill=\"#2d55e0\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><rect x=\"93.5\" y=\"58\" width=\"5\" height=\"22\" fill=\"#2d55e0\"/><text x=\"104\" y=\"40\" font-family=\"Fredoka\" font-size=\"11\" font-weight=\"700\" fill=\"#2d55e0\">-50°</text></svg>", "p": "<svg viewBox=\"0 0 120 100\"><path d=\"M2 96 46 18 66 50 80 30 118 96Z\" fill=\"#9aa5b8\" stroke=\"#1b2340\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M38 32 46 18 54 32 49 30 46 34 42 30Z\" fill=\"#fff\"/><g stroke=\"#1b2340\" stroke-width=\"1.8\"><rect x=\"36\" y=\"40\" width=\"9\" height=\"8\" fill=\"#ff6b5b\"/><rect x=\"47\" y=\"38\" width=\"9\" height=\"10\" fill=\"#ffc928\"/><rect x=\"40\" y=\"50\" width=\"10\" height=\"8\" fill=\"#2d55e0\"/></g><path d=\"M86 8v12M80 14h12\" stroke=\"#1b2340\" stroke-width=\"1.5\"/><text x=\"70\" y=\"30\" font-family=\"Fredoka\" font-size=\"9\" font-weight=\"700\" fill=\"#1b2340\">5,100 m</text></svg>", "i": "<svg viewBox=\"0 0 100 120\"><path d=\"M6 116h88\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><g stroke=\"#1b2340\" stroke-width=\"2.2\"><rect x=\"30\" y=\"96\" width=\"44\" height=\"20\" fill=\"#cdd6e6\"/><rect x=\"24\" y=\"80\" width=\"46\" height=\"16\" fill=\"#e8dcc5\"/><rect x=\"32\" y=\"64\" width=\"44\" height=\"16\" fill=\"#cdd6e6\"/><rect x=\"26\" y=\"48\" width=\"44\" height=\"16\" fill=\"#e8dcc5\"/><rect x=\"34\" y=\"32\" width=\"40\" height=\"16\" fill=\"#cdd6e6\"/><rect x=\"28\" y=\"16\" width=\"42\" height=\"16\" fill=\"#e8dcc5\"/></g><g fill=\"#12a874\"><rect x=\"22\" y=\"78\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"66\" y=\"62\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"24\" y=\"46\" width=\"10\" height=\"4\" rx=\"2\"/><rect x=\"64\" y=\"30\" width=\"10\" height=\"4\" rx=\"2\"/></g><text x=\"78\" y=\"56\" font-family=\"Fredoka\" font-size=\"11\" font-weight=\"700\" fill=\"#1b2340\">27</text></svg>", "c": "<svg viewBox=\"0 0 130 100\"><path d=\"M6 96 22 30Q30 10 38 30L52 96Z\" fill=\"#e2b07a\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><path d=\"M14 14Q30 2 46 16Q30 22 14 14Z\" fill=\"#8a5a33\" stroke=\"#1b2340\" stroke-width=\"2\"/><path d=\"M48 96 66 40Q76 18 86 40L104 96Z\" fill=\"#edc391\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><path d=\"M57 26Q76 12 95 28Q76 34 57 26Z\" fill=\"#8a5a33\" stroke=\"#1b2340\" stroke-width=\"2\"/><rect x=\"27\" y=\"62\" width=\"8\" height=\"12\" rx=\"4\" fill=\"#3a2a1c\"/><rect x=\"70\" y=\"56\" width=\"9\" height=\"13\" rx=\"4.5\" fill=\"#3a2a1c\"/><rect x=\"72\" y=\"80\" width=\"10\" height=\"16\" rx=\"5\" fill=\"#3a2a1c\"/><circle cx=\"112\" cy=\"18\" r=\"11\" fill=\"#ff6b5b\" stroke=\"#1b2340\" stroke-width=\"2\"/><path d=\"M106 27h12l-3 7h-6Z\" fill=\"#8a5a33\"/></svg>", "g": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#cfe8ff\" stroke=\"#1b2340\" stroke-width=\"2.4\"/><path d=\"M22 36c10 4 14-6 24-2s6 14 16 12 10-10 18-6M18 60c12-4 16 6 28 4s10-8 22-4 8 8 14 6\" fill=\"none\" stroke=\"#12a874\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M50 10v80M10 50h80\" stroke=\"#1b2340\" stroke-width=\"1.2\" opacity=\".25\"/></svg>"};
+const PASS=[
+'Do you live in a flat or a house? People live in very different homes around the world. Some homes are very tall, some are very small, and some are very old. Let\'s look at a few amazing homes!',
+'First, let\'s go to Dubai. The Burj Khalifa is {the tallest} building in the world. It is 828 metres tall, and some people live in flats there. But in Wales, there is a very different home: Quay House is {the smallest} house in Great Britain. It has only two small rooms! In Mumbai, India, Antilia is one of {the biggest} and {the most expensive} houses in the world. It has 27 floors!',
+'Some homes are in very difficult places. Oymyakon in Russia is one of {the coldest} towns in the world. In winter, it can be minus 50 degrees, and January is {the worst} month there. La Rinconada in Peru is {the highest} town in the world. It is about 5,100 metres high.',
+'Turkey has amazing homes, too. Some of {the oldest} houses in the world are in Çatalhöyük, in Konya. They are about 9,000 years old, and people went into their homes from the roof! For me, the cave houses in Cappadocia are {the most interesting} and {the prettiest} homes in Turkey. My family and I go there every summer, and I never want to leave. Sleeping in a cave room is {the best} feeling in the world!'
+];
+const TBL={est:['the tallest','the smallest','the oldest','the coldest','the highest'],iest:['the prettiest'],dbl:['the biggest'],most:['the most expensive','the most interesting'],irr:['the worst','the best']};
+
+const WORDS=[['tall','the tallest','est'],['small','the smallest','est'],['fast','the fastest','est'],['old','the oldest','est'],['cold','the coldest','est'],['long','the longest','est'],['short','the shortest','est'],['strong','the strongest','est'],['nice','the nicest','est'],['safe','the safest','est'],
+['happy','the happiest','iest'],['easy','the easiest','iest'],['funny','the funniest','iest'],['heavy','the heaviest','iest'],['busy','the busiest','iest'],['noisy','the noisiest','iest'],
+['big','the biggest','dbl'],['hot','the hottest','dbl'],['thin','the thinnest','dbl'],['sad','the saddest','dbl'],['wet','the wettest','dbl'],
+['beautiful','the most beautiful','most'],['expensive','the most expensive','most'],['interesting','the most interesting','most'],['dangerous','the most dangerous','most'],['famous','the most famous','most'],['delicious','the most delicious','most'],['comfortable','the most comfortable','most'],
+['good','the best','irr'],['bad','the worst','irr']];
+const BOX=[['est','the …est','cheap → the cheapest'],['iest','the …iest','pretty → the prettiest'],['dbl','double + est','fit → the fittest'],['most','the most …','modern → the most modern'],['irr','special','only 2 words!']];
+
+const QS=[
+['Build it','animal | is | The blue whale | the biggest','The blue whale is the biggest animal.','🐋'],
+['Build it','the oldest | The castle | building | is','The castle is the oldest building.','🏰'],
+['Build it','in the world | the tallest | building | The Burj Khalifa | is','The Burj Khalifa is the tallest building in the world.',BURJ],
+['Build it','is | Gold | medal | the best','Gold is the best medal.','🥇'],
+['Build it','home | the most comfortable | is | The villa','The villa is the most comfortable home.','🏡'],
+['Build it','question | This | the easiest | is','This is the easiest question.','😊'],
+['Build it','is | the coldest | Antarctica | place','Antarctica is the coldest place.','🧊'],
+['Build it','stone | is | the most expensive | The diamond','The diamond is the most expensive stone.','💎'],
+['Build it','the slowest | animal | is | The turtle','The turtle is the slowest animal.','🐢'],
+['Build it','the hottest | place | Death Valley | is','Death Valley is the hottest place.','🏜️'],
+['Build it','the worst | for a picnic | A stormy day | is | day','A stormy day is the worst day for a picnic.','⛈️'],
+['Build it','land animal | The elephant | the heaviest | is','The elephant is the heaviest land animal.','🐘'],
+['Build it','planet | the biggest | is | Jupiter','Jupiter is the biggest planet.','🪐'],
+['Build it','fish | is | The shark | the most dangerous','The shark is the most dangerous fish.','🦈'],
+['Build it','are | the prettiest | homes | The cave houses','The cave houses are the prettiest homes.','🪨']
+];
+const QC={'Build it':'#0f766e','Change it':'#2d55e0','Choose':'#8b4fe8','Fix it':'#e5383b','Complete':'#ef8a17','Make a sentence':'#12a874','World quiz':'#0e8fb5','From the text':'#c2417e','Monday check':'#17203d'};
+const POOL=[5,5,10,10,10,10,15,15,15,20,20,'steal','steal','gift','star'];
+
+const KEY='superlatives-lesson-v14';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle(POOL)});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.teams||!S.nt||S.teams.length!==S.nt)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let undo=[];const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const $=s=>document.querySelector(s);
+let sel=null,timers=[],M=null;
+const toast=(m,k)=>{const t=$('#toast');t.textContent=m;t.className='on '+(k||'');clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',1900)};
+const clearTimers=()=>{timers.forEach(clearInterval);timers=[]};
+function runTimer(sec,el){let left=sec;el.classList.remove('end');const f=()=>{el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};f();const h=setInterval(()=>{left--;f();if(left<=0){clearInterval(h);el.textContent="Time's up!";el.classList.add('end')}},1000);timers.push(h)}
+const timerUI=(sec,id)=>`<span class="row" style="margin:0"><button class="btn light" data-timer="${sec}" data-out="${id}">⏱ Start ${sec>=60?sec/60+' min':sec+' sec'}</button><span class="timer" id="${id}"></span></span>`;
+
+const scoreUI=cur=>`<div class="scores" style="grid-template-columns:repeat(${S.nt},minmax(0,1fr))">${S.teams.map((t,i)=>`<div class="team ${i===cur?'cur':''}" style="--c:${t.c}"><div class="tname" contenteditable="true" spellcheck="false" data-tn="${i}">${esc(t.n)}</div><div class="tscore">${t.s}</div><div class="adjb"><button data-adj="${i},-5" aria-label="minus 5">−5</button><button data-adj="${i},5" aria-label="plus 5">+5</button></div></div>`).join('')}</div>`;
+
+const trio=(p,id)=>`<div class="trio">${p.t.map(([e,w],k)=>id?`<button class="opt sm ${k===p.c?'win':''}" data-opt="${id},${k},${p.c}"><span>${e}</span><b>${w}</b></button>`:`<div><span>${e}</span><b>${w}</b></div>`).join('')}</div><span class="adj">${p.a}</span>`;
+
+/* ---------- slides ---------- */
+const S0=[
+()=>`<div class="slide center"><div class="pill">🤔 Today's Big Question</div><div class="homes">${[['🏰','a castle'],['🏡','a villa'],['🛖','a hut'],[IGLOO,'an igloo'],[SKY,'a skyscraper']].map(([e,w])=>`<div class="home"><span>${e}</span><b>${w}</b></div>`).join('')}</div><h1>What is the best home in the world? Why?</h1><div class="instr">✋ Raise your hand and tell us!</div></div>`,
+()=>`<div class="slide center" id="r0"><div class="pill">🧠 Last week</div><h1>What did we learn last week?</h1><div class="pics">🛖 🏡</div><div class="big">A villa is <span class="gap">_______</span><span class="ans"><mark>bigger than</mark></span> a hut.</div><div class="row"><button class="btn" data-show="r0">Show answer</button></div><p class="ans blk big" style="color:var(--green)">Comparatives! ✅</p></div>`,
+()=>`<div class="slide center" id="r1"><div class="pill">🚀 Today</div><h1>One more step!</h1><div class="pics">🛖 🏠 🏰</div><div class="big" style="font-size:clamp(34px,4vw,70px)">big → bigger → <span class="gap">???</span><span class="ans"><mark>the biggest</mark></span></div><div class="row"><button class="btn alt" data-show="r1">Show</button></div><p class="ans blk big" style="color:var(--blue)">Superlatives ⭐</p></div>`
+];
+const S1=[
+()=>`<div class="slide center"><div class="pill">🏃 Warm-up</div><h1>Which one?</h1><div class="tf"><div class="tfc" style="background:var(--blue)">👀 Look.</div><div class="tfc" style="background:var(--pink)">✋ Raise your hand.</div><div class="tfc" style="background:var(--green)">💬 Say the answer.</div></div></div>`,
+...WARM.map((w,i)=>()=>`<div class="slide center" id="w${i}"><div class="pill">🏃 Warm-up ${i+1} / ${WARM.length}</div><h1>${w[0]}</h1><div class="trio opts">${w[1].map(([e,n],k)=>`<button class="opt ${k===w[2]?'win':''}" data-opt="w${i},${k},${w[2]}"><span>${e}</span><b>${n}</b></button>`).join('')}</div><div class="instr" style="font-size:clamp(18px,1.6vw,28px)">✋ Raise your hand. Say the answer. Then tap it! 👆</div><div class="row"><button class="btn" data-show="w${i}">Show answer</button></div><div class="ans blk big" style="margin-top:10px">✅ ${w[3]}</div></div>`)
+];
+const S2=[
+...RULES.map((r,i)=>()=>`<div class="slide" id="ru${i}" style="--c:${RC[r.k]}"><div class="rulehead"><span class="pill" style="background:${RC[r.k]};margin:0">Rule ${i+1} / 5</span><h2>${r.n}</h2><div class="ladder">${r.lad.map(x=>x==='·'?'<i>·</i>':`<span>${x}</span>`).join('<i>→</i>').replace(/<i>→<\/i><i>·<\/i><i>→<\/i>/,'<i style="width:16px"></i>')}</div></div>
+<div class="two"><section class="card"><div class="tag">👀 Look</div>${trio(r.look)}<div class="sent">${r.look.s[0]}<mark>${r.look.s[1]}</mark>${r.look.s[2]}</div><div id="rf${i}" style="margin-top:14px;min-height:64px"><span class="ans formula" style="--c:${RC[r.k]}">${r.f}</span><button class="btn light" data-show="rf${i}">What's the rule? 🤔</button></div></section>
+<section class="card turn" id="rt${i}"><div class="tag">🙋 Your turn</div>${trio(r.turn,'rt'+i)}<div class="sent">${r.turn.s[0]}<span class="gap">__________</span><span class="ans"><mark>${r.turn.s[1]}</mark></span>${r.turn.s[2]}</div><button class="btn alt" data-show="rt${i}">Show answer</button></section></div>
+<div class="more"><span class="pill" style="margin:0;background:${RC[r.k]}">➕ More examples</span><span style="color:var(--mute);font-size:clamp(15px,1.1vw,20px)">Say it first. Then tap! 👆</span><div class="moregrid">${r.more.map(([a,b])=>`<button class="mc" data-card style="--c:${RC[r.k]}"><span class="ma">${a}</span><span class="mb"><span class="q">→ ?</span><span class="wd">${b}</span></span></button>`).join('')}</div></div></div>`),
+()=>`<div class="slide center"><div class="pill">⚡ Quick fire</div><h1>Say the superlative!</h1><div class="instr">👆 Say it first. Then tap.</div><div class="vocab" style="grid-template-columns:repeat(3,minmax(0,1fr))">${QF.map(([a,b])=>`<button class="vc" data-card style="min-height:150px"><span class="pic" style="font:700 clamp(30px,3vw,52px) Fredoka,Nunito,sans-serif">${a}</span><span class="q">↓</span><span class="wd" style="color:var(--blue)">${b}</span></button>`).join('')}</div></div>`,
+()=>`<div class="slide"><div class="pill">🕵️ Find the mistake</div><h2>Say it the right way!</h2><div class="mist">${MIST.map((m,i)=>`<div class="mrow" id="m${i}"><span>❌ <span class="w">${m[0]}</span></span><span class="ans">✅ ${m[1]}</span><button class="btn light" data-show="m${i}">Fix it</button></div>`).join('')}</div></div>`,
+()=>`<div class="slide center"><div class="pill">📖 Before reading</div><h1>New words</h1><div class="instr">👆 What is it? Say the word!</div><div class="vocab">${VOCAB.map(([p,w])=>`<button class="vc" data-card><span class="pic">${p==='svg'?SVG[w]:p}</span><span class="q">?</span><span class="wd">${w}</span></button>`).join('')}</div></div>`,
+];
+const slx=t=>esc(t).replace(/\{(.+?)\}/g,'<span class="sl">$1</span>');
+const P=n=>`<img src="photos/${n}.jpg" alt="">`;
+const fig=(svg,cap,side,rot)=>`<figure class="bph ${side}" style="transform:rotate(${rot}deg)"><div class="bimg">${svg}</div><figcaption>${cap}</figcaption></figure>`;
+const DDW=[['the tallest','est'],['the smallest','est'],['the biggest','dbl'],['the most expensive','most'],['the coldest','est'],['the worst','irr'],['the highest','est'],['the oldest','est'],['the most interesting','most'],['the prettiest','iest'],['the best','irr']];
+let DD={},ddSel=null;
+const passHTML=()=>`<div class="bbar"><span class="bd"></span><span class="bd"></span><span class="bd"></span><span class="burl">www.amazing-homes-blog.com</span></div><div class="barticle"><div class="bmeta"><span class="bava">${PICS.g}</span><span><b>Travel blog</b><br><small>Homes · Around the world</small></span><span class="blike">♥ 128</span></div><h3>Amazing Homes Around the World</h3><p class="blead">${slx(PASS[0])}</p>${fig(P('dubai'),'Dubai','r',2.5)}${fig(P('wales'),'Wales','l',-2.5)}${fig(P('mumbai'),'Mumbai, India','r',-2)}<p>${slx(PASS[1])}</p>${fig(P('russia'),'Russia','l',2)}${fig(P('peru'),'Peru','r',2.5)}<p>${slx(PASS[2])}</p>${fig(P('konya'),'Konya','l',-2)}${fig(P('cappadocia'),'Cappadocia','r',2)}<p>${slx(PASS[3])}</p></div>`;
+const S3=[
+()=>`<div class="slide center" id="g0"><div class="pill">📖 Read fast</div><div class="big" style="color:var(--mute);font-size:clamp(20px,1.9vw,34px)">🔎 Our Big Question: What is the best home in the world? Read and find ideas!</div><h1 style="margin-top:10px">Which home does the writer like the best?</h1><div class="instr">⏱ Read the blog fast. 1 minute. Find the answer.</div><div>${timerUI(60,'tg')}</div><div class="row"><button class="btn" data-show="g0">Show answer</button></div><div class="ans blk"><div class="pics" style="font-size:clamp(60px,6vw,100px)">🪨🏠</div><div class="big" style="color:var(--green)">The cave houses in Cappadocia!</div></div></div>`,
+()=>`<div class="slide" id="a1"><div class="split"><div><div class="pill">✏️ Activity 1</div><div class="instr" style="margin:0">Read again. Underline the superlatives. Find 11.</div><div style="color:var(--mute);margin-top:6px">They tell us what is special about each home.</div></div><div class="row" style="margin:0">${timerUI(180,'t1')}<button class="btn" data-show="a1">Show answers</button></div></div><div class="passage">${passHTML()}</div></div>`,
+()=>{const left=DDW.filter((w,i)=>DD[i]===undefined);const done=Object.keys(DD).length;
+return `<div class="slide" id="a2"><div class="split"><div><div class="pill">📋 Activity 2</div><div class="instr" style="margin:0">One student comes to the board. Drag a superlative into the right house.</div></div><div class="row" style="margin:0">${timerUI(180,'t2')}<button class="btn" data-act="dd-all">Show answers</button><button class="ghost" data-act="dd-reset">↺ Reset</button></div></div>
+<div class="ddbank" id="ddbank">${left.length?DDW.map((w,i)=>DD[i]===undefined?`<span class="ddchip" data-dd="${i}">${w[0]}</span>`:'').join(''):'<b class="big" style="color:var(--green)">All 11 done! 🎉</b>'}<span class="ddcount">${done} / 11</span></div>
+<div class="ddcols">${BOX.map(b=>`<div class="ddcol" data-col="${b[0]}" style="--c:${RC[b[0]]}"><div class="ddhead">${b[1]}</div><div class="ddbody">${DDW.map((w,i)=>DD[i]===b[0]?`<span class="ddin">${w[0]}</span>`:'').join('')}</div></div>`).join('')}</div></div>`}
+];
+const sortUI=()=>{const cur=S.sTurn%S.nt,t=S.teams[cur],left=S.order.filter(i=>!S.placed.includes(i));
+return `<div class="slide"><div class="split"><div class="turnbox" style="--c:${t.c}">🙋 ${esc(t.n)}: one student, come to the board!</div><div class="instr" style="margin:0">1️⃣ Tap a word. 2️⃣ Tap the right box.</div></div>
+<div class="words">${left.length?left.map(i=>`<button class="word ${sel===i?'sel':''}" data-w="${i}">${WORDS[i][0]}</button>`).join(''):'<div class="big">All done! 🎉 Great job!</div>'}</div>
+<div class="boxes">${BOX.map(b=>`<div class="box ${sel!==null?'ready':''}" data-box="${b[0]}" style="--c:${RC[b[0]]}" role="button" tabindex="0"><h3>${b[1]}</h3><div class="ex">${b[2]}</div><div class="placed">${S.placed.filter(i=>WORDS[i][2]===b[0]).map(i=>`<span>${WORDS[i][1]}</span>`).join('')}</div></div>`).join('')}</div>
+${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="skip">⏭ Skip turn</button><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
+const gameUI=()=>{const cur=S.gTurn%S.nt,t=S.teams[cur];
+return `<div class="slide"><div class="split"><div class="turnbox" style="--c:${t.c}">🎯 ${esc(t.n)}: pick a number! <small style="opacity:.8;font-size:.6em">Round ${Math.min(Math.floor(S.gTurn/S.nt)+1,Math.ceil(QS.length/S.nt))} / ${Math.ceil(QS.length/S.nt)}</small></div><div class="instr" style="margin:0">One speaker. 20 seconds. No help! 🤫</div></div>
+<div class="grid20">${QS.map((q,i)=>{const u=S.used[i];if(u===undefined)return `<button class="tile" data-tile="${i}">${i+1}</button>`;if(u===-1)return `<button class="tile used miss" disabled>${i+1} ✗</button>`;return `<button class="tile used" style="--c:${S.teams[u].c}" disabled>${esc(S.teams[u].n)}</button>`}).join('')}</div>
+${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="results">🏆 Results</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
+const S6=[
+()=>`<div class="slide center" id="c0"><div class="pill">🏁 Closure</div><h1>What have we learned today? 🤔</h1><div class="row"><button class="btn" data-show="c0">Show summary</button></div><div class="ans blk"><div class="sum">${RULES.map(r=>`<div class="sumc" style="--c:${RC[r.k]}"><h3>${r.n}</h3>${r.k==='irr'?'<p>good → better → <b>the best</b></p><p>bad → worse → <b>the worst</b></p>':`<p>${r.lad[0]} → ${r.lad[1]} →</p><p><b>${r.lad[2]}</b></p>`}</div>`).join('')}</div><div class="instr" style="margin-top:18px"><span>⭐ Don't forget: <b>the</b>!</span></div></div></div>`,
+()=>`<div class="slide center"><div class="pill">🤔 Our Big Question again</div><h1>What is the best home in the world? Why?</h1><div class="instr">📄 Read your exit ticket to the class!</div><div class="big" style="color:var(--mute);margin:14px 0">For me, the best home is a … . It is the … / the most … .</div><div class="instr" style="background:var(--green);color:#fff">👋 Give me your paper at the door. Bye!</div></div>`,
+
+];
+const exitUI=()=>`<div class="slide center"><div class="pill">🎟️ Exit ticket</div><h1>Your turn to write!</h1><div class="tf"><div class="tfc" style="background:var(--blue)">1️⃣ Take a paper.</div><div class="tfc" style="background:var(--pink)">2️⃣ Write 2 sentences: What is the best home for you? Why?</div><div class="tfc" style="background:var(--green)">3️⃣ Use superlatives!</div></div><div class="big" style="font-size:clamp(22px,2vw,36px);margin-top:22px">Example: <mark>The best home for me is a villa. It is the most comfortable home.</mark></div><div style="color:var(--mute);margin-top:8px">Use: the …est · the …iest · the most … · the best / the worst</div><div style="margin-top:14px">${timerUI(180,'tx')}</div></div>`;
+const ST=[['Introduction',S0],['Warm-up',S1],['Pre-teaching',S2],['Reading',S3],['Board game',[sortUI]],['Post-teaching',[gameUI,exitUI]],['Closure',S6]];
+let st=0,sl=0;
+
+function render(){clearTimers();
+$('#tabs').innerHTML=ST.map((s,i)=>`<button class="${i===st?'on':''}" data-st="${i}"><b>${i+1}</b>${s[0]}</button>`).join('');
+$('#main').innerHTML=ST[st][1][sl]();$('#main').scrollTop=0;const f=$('#main').firstElementChild;if(f)f.classList.add('enter');
+const n=ST[st][1].length;$('#where').textContent=`${ST[st][0]} · ${sl+1} / ${n}`;
+$('#prev').disabled=st===0&&sl===0;$('#next').disabled=st===ST.length-1&&sl===n-1;
+const on=$('.tabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+const go=d=>{const n=ST[st][1].length;if(d>0){if(sl<n-1)sl++;else if(st<ST.length-1){st++;sl=0}}else{if(sl>0)sl--;else if(st>0){st--;sl=ST[st][1].length-1}}sel=null;render()};
+const rerender=()=>{const y=$('#main').scrollTop;$('#main').innerHTML=ST[st][1][sl]();$('#main').scrollTop=y};
+
+function place(k){if(sel===null){toast('First tap a word! 👆');return}
+const i=sel,cur=S.sTurn%S.nt,t=S.teams[cur];
+if(WORDS[i][2]===k){snap();S.placed.push(i);t.s+=5;S.sTurn++;sel=null;save();rerender();toast(`✅ ${WORDS[i][0]} → ${WORDS[i][1]}   +5 ${t.n}`,'good')}
+else{snap();S.sTurn++;const w=document.querySelector(`[data-w="${i}"]`);if(w)w.classList.add('bad');toast('❌ Not this box! Next team.','bad');sel=null;save();setTimeout(rerender,500)}}
+
+/* ---------- game modal ---------- */
+function modal(h){$('#mbox').innerHTML=`<button class="ghost mclose" data-m="x" aria-label="Close">✕</button>`+h;$('#ov').classList.add('on')}
+const closeM=()=>{$('#ov').classList.remove('on');clearTimers();M=null};
+function drawQ(){const q=QS[M.i],t=S.teams[S.gTurn%S.nt];
+let h=`<div class="row" style="margin:0"><span class="qtag" style="background:${QC[q[0]]}">${q[0]}</span><span class="qtag" style="background:${t.c}">${esc(t.n)}</span></div><div class="qtext">${q[0]==='Build it'&&M.ph==='q'?`<div id="bwrap"></div><div style="font-size:.5em;color:var(--mute);margin-top:10px">👆 Drag the words into the line. Then press Check.</div>`:q[0]==='Build it'?`<div class="chips">${q[1].split(' | ').map(w=>`<span>${w}</span>`).join('')}</div><div style="font-size:.55em;color:var(--mute);margin-top:12px">Put the words in order. Say the sentence.</div>`:q[1]}</div>`;
+if(M.ph==='q')h+=`<div><span class="timer" id="qt"></span></div><div class="row">${q[0]==='Build it'?'<button class="btn ok" data-m="check">✓ Check</button>':''}<button class="btn" data-m="show">Show answer</button></div>`;
+if(M.ph==='a')h+=`${q[3]?`<div class="pics" style="font-size:clamp(70px,8vw,140px)">${q[3]}</div>`:''}<div class="qans">✅ ${q[2]}</div><div class="row"><button class="btn ok" data-m="yes">✓ Correct</button><button class="btn no" data-m="no">✗ Wrong</button></div>`;
+if(M.ph==='p'){const v=S.pool[M.i];if(q[0]==='Build it')h+=`<div class="qans" style="margin:0">✅ ${q[2]}</div>`;
+ if(typeof v==='number')h+=`<div class="pts">+${v}</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else if(v==='star')h+=`<div class="special">🌟 Lucky star!</div><div class="pts">+25</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else if(M.done)h+=`<div class="special">${M.done}</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else h+=`<div class="special">${v==='steal'?'🦊 Steal 5 points! From which team?':'🎁 Give 5 points to a friend team!'}</div><div class="pick">${S.teams.map((x,j)=>j===S.gTurn%S.nt?'':`<button style="--c:${x.c}" data-pick="${j}">${esc(x.n)}</button>`).join('')}</div>`}
+modal(h);if(M.ph==='q'){runTimer(20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
+function drawBuild(){const w=$('#bwrap');if(!w||!M)return;const ch=(i,f)=>`<span class="chip" data-chip="${i}" data-from="${f}">${esc(M.toks[i])}</span>`;
+w.innerHTML=`<div class="bline" id="bline">${M.built.length?M.built.map(i=>ch(i,'line')).join(''):'<span class="bhint">Drag the words here</span>'}</div><div class="bbank" id="bbank">${M.toks.map((t,i)=>M.built.includes(i)?'':ch(i,'bank')).join('')}</div>`}
+function ddPlace(i,col){if(DDW[i][1]===col){DD[i]=col;ddSel=null;rerender();toast('✅ '+DDW[i][0]+' → '+BOX.find(b=>b[0]===col)[1],'good')}else{ddSel=null;rerender();const c=document.querySelector(`[data-dd="${i}"]`);if(c)c.classList.add('bad');toast('❌ Not this house. Try again!','bad')}}
+let ddr=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-dd]');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect(),g=c.cloneNode(true);g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;z-index:90;transform:scale(1.08);box-shadow:0 12px 24px rgba(0,0,0,.25)`;document.body.appendChild(g);c.style.opacity=.3;ddr={c,g,dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,moved:false}});
+document.addEventListener('pointermove',e=>{if(!ddr)return;if(Math.hypot(e.clientX-ddr.x0,e.clientY-ddr.y0)>8)ddr.moved=true;ddr.g.style.left=(e.clientX-ddr.dx)+'px';ddr.g.style.top=(e.clientY-ddr.dy)+'px';document.querySelectorAll('.ddcol').forEach(x=>x.classList.remove('hov'));const el=document.elementFromPoint(e.clientX,e.clientY),col=el&&el.closest('[data-col]');if(col)col.classList.add('hov')});
+const ddEnd=e=>{if(!ddr)return;const d=ddr;ddr=null;d.g.remove();d.c.style.opacity='';const i=+d.c.dataset.dd;
+ if(!d.moved){ddSel=ddSel===i?null:i;document.querySelectorAll('[data-dd]').forEach(x=>x.classList.toggle('sel',+x.dataset.dd===ddSel));document.querySelectorAll('.ddcol').forEach(x=>x.classList.toggle('ready',ddSel!==null));return}
+ const el=document.elementFromPoint(e.clientX,e.clientY),col=el&&el.closest('[data-col]');document.querySelectorAll('.ddcol').forEach(x=>x.classList.remove('hov'));if(col)ddPlace(i,col.dataset.col)};
+document.addEventListener('pointerup',ddEnd);document.addEventListener('pointercancel',ddEnd);
+document.addEventListener('click',e=>{const col=e.target.closest('[data-col]');if(col&&ddSel!==null)ddPlace(ddSel,col.dataset.col)});
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-chip]');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect(),g=c.cloneNode(true);g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;z-index:90;transform:scale(1.08);box-shadow:0 12px 24px rgba(0,0,0,.25)`;g.className='chip';document.body.appendChild(g);c.style.opacity=.3;drag={c,g,dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,moved:false}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8)drag.moved=true;drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px'});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;d.g.remove();d.c.style.opacity='';if(!M||!M.built)return;const i=+d.c.dataset.chip,from=d.c.dataset.from;
+if(!d.moved){if(from==='bank')M.built.push(i);else M.built.splice(M.built.indexOf(i),1)}
+else{const el=document.elementFromPoint(e.clientX,e.clientY),line=el&&el.closest('#bline');M.built=M.built.filter(x=>x!==i);
+ if(line){let pos=0;for(const k of line.querySelectorAll('[data-chip]')){if(+k.dataset.chip===i)continue;const r=k.getBoundingClientRect();if(e.clientY>r.bottom||(e.clientY>=r.top&&e.clientX>r.left+r.width/2))pos++}M.built.splice(pos,0,i)}}
+drawBuild()};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+function results(){const r=S.teams.map(t=>t).sort((a,b)=>b.s-a.s);const md=['🥇','🥈','🥉','⭐','⭐'];
+modal(`<h1>🏆 Results</h1><div class="rank">${r.map((t,i)=>`<div style="--c:${t.c}">${md[i]} ${esc(t.n)}<b>${t.s}</b></div>`).join('')}</div><div class="row"><button class="btn" data-m="x">Close</button></div>`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-box]');if(!b)return;
+if(b.dataset.st!==undefined){st=+b.dataset.st;sl=0;sel=null;render();return}
+if(b.id==='prev')return go(-1);if(b.id==='next')return go(1);
+if(b.dataset.show){const el=document.getElementById(b.dataset.show);if(el)el.classList.add('on');return}
+if(b.dataset.opt){const[id,k,c]=b.dataset.opt.split(',');const box=document.getElementById(id);if(!box)return;if(k===c){box.classList.add('on');toast('✅ Yes! Well done!','good')}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');toast('❌ Not this one. Try again!','bad')}return}
+if(b.hasAttribute('data-card')){b.classList.toggle('on');return}
+if(b.dataset.timer){const o=document.getElementById(b.dataset.out);clearTimers();runTimer(+b.dataset.timer,o);return}
+if(b.dataset.w!==undefined){const i=+b.dataset.w;sel=sel===i?null:i;rerender();return}
+if(b.dataset.box)return place(b.dataset.box);
+if(b.dataset.adj){const[i,d]=b.dataset.adj.split(',').map(Number);snap();S.teams[i].s=Math.max(0,S.teams[i].s+d);save();rerender();return}
+if(b.dataset.tile!==undefined){M={i:+b.dataset.tile,ph:'q'};drawQ();return}
+if(b.dataset.pick!==undefined){const j=+b.dataset.pick,me=S.teams[S.gTurn%S.nt],o=S.teams[j];
+ if(S.pool[M.i]==='steal'){const g=Math.min(5,o.s);o.s-=g;me.s+=g;M.done=`🦊 ${esc(me.n)} took ${g} points from ${esc(o.n)}!`}else{o.s+=5;M.done=`🎁 ${esc(o.n)} gets 5 points. So kind!`}save();drawQ();return}
+const m=b.dataset.m;
+if(m==='x'){if(M&&M.ph==='p'){S.gTurn++;save()}closeM();rerender();return}
+if(m==='show'){clearTimers();M.ph='a';drawQ();return}
+if(m==='check'){if(M.built.length<M.toks.length){toast('Use all the words! 👆');return}const ok=M.built.map(i=>M.toks[i]).join(' ')+'.'===QS[M.i][2];const l=$('#bline');
+ if(ok){clearTimers();l.classList.add('good');toast('✅ Correct! Well done!','good');setTimeout(()=>{if(!M)return;snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;if(typeof v==='number')me.s+=v;if(v==='star')me.s+=25;M.ph='p';save();drawQ()},900)}
+ else{l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad');toast('❌ Not yet. Try again!','bad')}return}
+if(m==='yes'){snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;if(typeof v==='number')me.s+=v;if(v==='star')me.s+=25;M.ph='p';save();drawQ();return}
+if(m==='no'){snap();S.used[M.i]=-1;S.gTurn++;save();closeM();rerender();toast('No points this time. Next team!','bad');if(Object.keys(S.used).length===QS.length)setTimeout(results,900);return}
+if(m==='next'){S.gTurn++;save();closeM();rerender();if(Object.keys(S.used).length===QS.length)results();return}
+if(m==='reset-4'||m==='reset-5'){S=fresh(m==='reset-4'?4:5);undo=[];sel=null;save();closeM();rerender();toast('New game! All scores are 0.');return}
+const a=b.dataset.act;
+if(a==='fs'){const d=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()).catch(()=>{})}catch(err){}return}
+if(a==='skip'){S.sTurn++;sel=null;save();rerender();return}
+if(a==='undo'){if(!undo.length){toast('Nothing to undo.');return}S=JSON.parse(undo.pop());sel=null;save();rerender();toast('↩ Undone');return}
+if(a==='results')return results();
+if(a==='dd-all'){DDW.forEach((w,i)=>DD[i]=w[1]);rerender();return}
+if(a==='dd-reset'){DD={};ddSel=null;rerender();return}
+if(a==='reset')modal(`<h2>Start a new game?</h2><p class="big" style="font-size:clamp(20px,1.8vw,30px);color:var(--mute)">All scores go back to 0. How many teams?</p><div class="row"><button class="btn" data-m="reset-4">4 teams</button><button class="btn alt" data-m="reset-5">5 teams</button><button class="btn light" data-m="x">Cancel</button></div>`);
+});
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if($('#ov').classList.contains('on')){if(e.key==='Escape')closeM();return}
+if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.box){e.preventDefault();place(e.target.dataset.box)}});
+document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.tn;if(i!==undefined){S.teams[+i].n=e.target.textContent.trim().slice(0,16)||'Team';save()}});
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key==='Enter'){e.preventDefault();e.target.blur()}},true);
+render();
+}
+</script>
+</body>
+</html>

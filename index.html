@@ -246,6 +246,8 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 .trophy{font-size:clamp(70px,8vw,130px);animation:trophy 1.2s ease-in-out infinite;display:inline-block}
 @keyframes trophy{50%{transform:translateY(-10px) rotate(4deg)}}
 .winner{font:700 clamp(34px,3.6vw,64px) Fredoka,Nunito,sans-serif;color:var(--c)}
+.cbk{display:inline-block;margin:6px 0 4px;background:linear-gradient(90deg,#ff4f7e,#ef8a17);color:#fff;border-radius:999px;padding:6px 20px;font:600 clamp(20px,1.8vw,32px) Fredoka,Nunito,sans-serif;animation:rise .6s 1.9s both;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.stage.open .cbk{animation:none}
 #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:18px;padding:14px 28px;font-size:clamp(20px,1.8vw,32px);font-weight:900;opacity:0;pointer-events:none;transition:.25s;z-index:60;text-align:center;max-width:92vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.good{background:var(--green)}#toast.bad{background:var(--red)}
@@ -481,16 +483,18 @@ else{snap();S.sTurn++;SFX.bad();const w=document.querySelector(`[data-w="${i}"]`
 /* ---------- game modal ---------- */
 function modal(h){$('#mbox').innerHTML=`<button class="ghost mclose" data-m="x" aria-label="Close">✕</button>`+h;$('#ov').classList.add('on')}
 const closeM=()=>{$('#ov').classList.remove('on');clearTimers();M=null};
+const CB=10;
+function award(){const me=S.teams[S.gTurn%S.nt];let v=S.pool[M.i];const cb=S.gTurn>=S.nt&&me.s===0;if(cb&&v==='gift')v=15;M.v=v;M.cb=cb;if(typeof v==='number')me.s+=v+(cb?CB:0);if(v==='star')me.s+=25+(cb?CB:0);if(v==='steal'&&cb)me.s+=CB}
 function drawQ(){const q=QS[M.i],t=S.teams[S.gTurn%S.nt];
 let h=`<div class="row" style="margin:0"><span class="qtag" style="background:${QC[q[0]]}">${q[0]}</span><span class="qtag" style="background:${t.c}">${esc(t.n)}</span></div><div class="qtext">${q[0]==='Build it'&&M.ph==='q'?`<div id="bwrap"></div><div style="font-size:.5em;color:var(--mute);margin-top:10px">👆 Drag the words into the line. Then press Check.</div>`:q[0]==='Build it'?`<div class="chips">${q[1].split(' | ').map(w=>`<span>${w}</span>`).join('')}</div><div style="font-size:.55em;color:var(--mute);margin-top:12px">Put the words in order. Say the sentence.</div>`:q[1]}</div>`;
 if(M.ph==='q')h+=`<div><span class="timer" id="qt"></span></div><div class="row">${q[0]==='Build it'?'<button class="btn ok" data-m="check">✓ Check</button>':''}<button class="btn" data-m="show">Show answer</button></div>`;
 if(M.ph==='a')h+=`${q[3]?`<div class="pics" style="font-size:clamp(70px,8vw,140px)">${q[3]}</div>`:''}<div class="qans">✅ ${q[2]}</div><div class="row"><button class="btn ok" data-m="yes">✓ Correct</button><button class="btn no" data-m="no">✗ Wrong</button></div>`;
-if(M.ph==='p'){const v=S.pool[M.i];if(q[0]==='Build it')h+=`<div class="qans" style="margin:0">✅ ${esc(M.ans||q[2])}</div>`;h+=`<div class="stage ${M.rv?'open':'go'}"><div class="spot"></div><div class="curt l"></div><div class="curt r"></div><div class="stagein">`;
- if(typeof v==='number')h+=`<div class="pts">+${v}</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
- else if(v==='star')h+=`<div class="special">🌟 Lucky star!</div><div class="pts">+25</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
- else if(M.done)h+=`<div class="special">${M.done}</div><div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
- else h+=`<div class="special">${v==='steal'?'🦊 Steal 5 points! From which team?':'🎁 Give 5 points to a friend team!'}</div><div class="pick">${S.teams.map((x,j)=>j===S.gTurn%S.nt?'':`<button style="--c:${x.c}" data-pick="${j}">${esc(x.n)}</button>`).join('')}</div>`;h+='</div></div>'}
-modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
+if(M.ph==='p'){const v=M.v!==undefined?M.v:S.pool[M.i],cbx=M.cb?`<div class="cbk">🚀 Comeback bonus! +${CB}</div>`:'';if(q[0]==='Build it')h+=`<div class="qans" style="margin:0">✅ ${esc(M.ans||q[2])}</div>`;h+=`<div class="stage ${M.rv?'open':'go'}"><div class="spot"></div><div class="curt l"></div><div class="curt r"></div><div class="stagein">`;
+ if(typeof v==='number')h+=`<div class="pts">+${v+(M.cb?CB:0)}</div>${cbx}<div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else if(v==='star')h+=`<div class="special">🌟 Lucky star!</div><div class="pts">+${25+(M.cb?CB:0)}</div>${cbx}<div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else if(M.done)h+=`<div class="special">${M.done}</div>${cbx}<div class="row"><button class="btn" data-m="next">Next team ▶</button></div>`;
+ else h+=`${cbx}<div class="special">${v==='steal'?'🦊 Steal 5 points! From which team?':'🎁 Give 5 points to a friend team!'}</div><div class="pick">${S.teams.map((x,j)=>j===S.gTurn%S.nt?'':`<button style="--c:${x.c}" data-pick="${j}">${esc(x.n)}</button>`).join('')}</div>`;h+='</div></div>'}
+modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=M.v!==undefined?M.v:S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
 const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
 function okOrders(q){const t=q[1].split(' | '),idx=t.map((_,i)=>i);const C=perm(idx).find(p=>p.map(i=>t[i]).join(' ')+'.'===q[2]);if(!C)return[];const v=C.findIndex(i=>/^(is|are)$/.test(t[i]));if(v<1)return[C];return[C,[...C.slice(v+1),C[v],...C.slice(0,v)]]}
 function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Pizza|Gold)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
@@ -530,14 +534,14 @@ if(b.dataset.box)return place(b.dataset.box);
 if(b.dataset.adj){const[i,d]=b.dataset.adj.split(',').map(Number);snap();S.teams[i].s=Math.max(0,S.teams[i].s+d);save();rerender();return}
 if(b.dataset.tile!==undefined){if(b.classList.contains('flip'))return;SFX.pick();b.classList.add('flip');const ti=+b.dataset.tile;setTimeout(()=>{b.classList.remove('flip');M={i:ti,ph:'q'};drawQ();SFX.whoosh()},380);return}
 if(b.dataset.pick!==undefined){const j=+b.dataset.pick,me=S.teams[S.gTurn%S.nt],o=S.teams[j];
- if(S.pool[M.i]==='steal'){const g=Math.min(5,o.s);o.s-=g;me.s+=g;M.done=`🦊 ${esc(me.n)} took ${g} points from ${esc(o.n)}!`}else{o.s+=5;M.done=`🎁 ${esc(o.n)} gets 5 points. So kind!`}save();drawQ();SFX.good();burstAt(document.querySelector('.stage'),70,[o.c,me.c,'#ffc928']);return}
+ if(M.v==='steal'){const g=Math.min(5,o.s);o.s-=g;me.s+=g;M.done=`🦊 ${esc(me.n)} took ${g} points from ${esc(o.n)}!`}else{o.s+=5;M.done=`🎁 ${esc(o.n)} gets 5 points. So kind!`}save();drawQ();SFX.good();burstAt(document.querySelector('.stage'),70,[o.c,me.c,'#ffc928']);return}
 const m=b.dataset.m;
 if(m==='x'){if(M&&M.ph==='p'){S.gTurn++;save();turnFx=true}closeM();rerender();return}
 if(m==='show'){clearTimers();M.ph='a';drawQ();return}
 if(m==='check'){if(M.built.length<M.toks.length){toast('Use all the words! 👆');return}const ok=okOrders(QS[M.i]).some(o=>o.join(',')===M.built.join(','));if(ok)M.ans=sayIt(M.toks,M.built);const l=$('#bline');
- if(ok){clearTimers();l.classList.add('good');toast('✅ Correct! Well done!','good');SFX.good();burstAt(l,90);setTimeout(()=>{if(!M)return;snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;if(typeof v==='number')me.s+=v;if(v==='star')me.s+=25;M.ph='p';save();drawQ()},900)}
+ if(ok){clearTimers();l.classList.add('good');toast('✅ Correct! Well done!','good');SFX.good();burstAt(l,90);setTimeout(()=>{if(!M)return;snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;award();M.ph='p';save();drawQ()},900)}
  else{l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad');toast('❌ Not yet. Try again!','bad');SFX.bad()}return}
-if(m==='yes'){SFX.good();snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;if(typeof v==='number')me.s+=v;if(v==='star')me.s+=25;M.ph='p';save();drawQ();return}
+if(m==='yes'){SFX.good();snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;award();M.ph='p';save();drawQ();return}
 if(m==='no'){snap();S.used[M.i]=-1;S.gTurn++;save();closeM();turnFx=true;rerender();SFX.bad();toast('No points this time. Next team!','bad');if(Object.keys(S.used).length===QS.length)setTimeout(results,900);return}
 if(m==='next'){S.gTurn++;save();closeM();turnFx=true;rerender();SFX.whoosh();if(Object.keys(S.used).length===QS.length)results();return}
 if(m==='reset-4'||m==='reset-5'){S=fresh(m==='reset-4'?4:5);undo=[];sel=null;save();closeM();rerender();toast('New game! All scores are 0.');return}

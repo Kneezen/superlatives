@@ -171,6 +171,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 .mclose{position:absolute;top:14px;right:14px}
 .qtag{display:inline-block;border-radius:999px;padding:4px 18px;color:#fff;font:600 clamp(18px,1.5vw,26px) Fredoka,Nunito,system-ui,sans-serif}
 .qtext{font-size:clamp(30px,3.4vw,62px);font-weight:900;line-height:1.2;margin:18px 0;text-wrap:balance}
+#musbox{position:fixed;left:160px;bottom:12px;width:200px;height:113px;border-radius:12px;overflow:hidden;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}#musbox.on{display:block}#musbox iframe{width:200px;height:113px;border:0}
 .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.chips span{background:#e9fbf6;border:3px solid #0f766e;border-radius:14px;padding:.1em .5em}
 .bline{min-height:90px;border:4px dashed #0f766e;border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;background:#f4fffb;transition:.2s}
 .bline.good{border-style:solid;border-color:var(--green);background:#e4f8ee}.bline.bad{border-color:var(--red);background:#ffe8eb;animation:shake .45s}
@@ -260,6 +261,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 <header class="top">
   <div class="logo">⭐ Superlatives</div>
   <nav class="tabs" id="tabs"></nav>
+  <button class="ghost" data-act="mus" id="musbtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Music on or off">🎵 Music</button>
   <button class="ghost" data-act="snd" id="sndbtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Sound on or off">🔊 Sound</button>
   <button class="ghost" data-act="fs" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" aria-label="Full screen">⛶ Full screen</button>
 </header>
@@ -272,6 +274,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 <div class="ov" id="ov"><div class="mbox" id="mbox"></div></div>
 <div id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="musbox"><div id="ytp"></div></div><input type="file" id="musfile" accept="audio/*" hidden><audio id="musaud" loop></audio>
 <script>
 {
 const TEAMS=[['Lions','#e5383b'],['Sharks','#2d55e0'],['Eagles','#ef8a17'],['Rockets','#8b4fe8'],['Stars','#12a874']];
@@ -466,12 +469,23 @@ const exitUI=()=>`<div class="slide center"><div class="pill">🎟️ Exit ticke
 const ST=[['Introduction',S0],['Warm-up',S1],['Pre-teaching',S2],['Reading',S3],['Post-teaching',[gameUI,exitUI]],['Closure',S6]];
 let st=0,sl=0;
 
+
+/* background music: Mr. Scruff - Kalimba (official Ninja Tune upload) */
+const YTID='jZHAb92E31E';let YTP=null,ytOk=false,musOn=false,musOff=false,useFile=false;
+function musUI(){const b=$('#musbtn');if(b)b.textContent=musOn?'🎵 Music: on':'🎵 Music';$('#musbox').classList.toggle('on',musOn&&!useFile)}
+function musFail(){if(useFile)return;useFile=true;musOn=false;musUI();toast('🎵 No YouTube here. Press 🎵 Music and choose the Kalimba mp3.')}
+function ytLoad(){if(YTP)return;if(window.YT&&YT.Player)return ytMake();const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=musFail;document.head.appendChild(sc);window.onYouTubeIframeAPIReady=ytMake;setTimeout(()=>{if(!ytOk&&musOn)musFail()},8000)}
+function ytMake(){YTP=new YT.Player('ytp',{width:200,height:113,videoId:YTID,playerVars:{loop:1,playlist:YTID,controls:0,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{ytOk=true;e.target.setVolume(30);if(musOn)e.target.playVideo()},onError:musFail}})}
+function musPlay(){musOn=true;musUI();if(useFile){const a=$('#musaud');if(a.src){a.volume=.35;a.play().catch(()=>{})}else $('#musfile').click();return}if(ytOk)YTP.playVideo();else ytLoad()}
+function musStop(){musOn=false;musUI();if(useFile)$('#musaud').pause();else if(ytOk)YTP.pauseVideo()}
+$('#musfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const a=$('#musaud');a.src=URL.createObjectURL(f);musOn=true;musUI();a.volume=.35;a.play().catch(()=>{})});
+function musAuto(){const quiz=st===4&&sl===0;if(quiz&&!musOn&&!musOff)musPlay();else if(!quiz&&musOn)musStop()}
 function render(){clearTimers();
 $('#tabs').innerHTML=ST.map((s,i)=>`<button class="${i===st?'on':''}" data-st="${i}"><b>${i+1}</b>${s[0]}</button>`).join('');
 $('#main').innerHTML=ST[st][1][sl]();$('#main').scrollTop=0;const f=$('#main').firstElementChild;if(f)f.classList.add('enter');lastScores=S.teams.map(t=>t.s);
 const n=ST[st][1].length;$('#where').textContent=`${ST[st][0]} · ${sl+1} / ${n}`;
 $('#prev').disabled=st===0&&sl===0;$('#next').disabled=st===ST.length-1&&sl===n-1;
-const on=$('.tabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+const on=$('.tabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});musAuto()}
 const go=d=>{const n=ST[st][1].length;if(d>0){if(sl<n-1)sl++;else if(st<ST.length-1){st++;sl=0}}else{if(sl>0)sl--;else if(st>0){st--;sl=ST[st][1].length-1}}sel=null;render()};
 const rerender=()=>{const y=$('#main').scrollTop;$('#main').innerHTML=ST[st][1][sl]();$('#main').scrollTop=y;turnFx=false;fxScores()};
 
@@ -516,7 +530,7 @@ let drag=null;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-chip]');if(!c)return;e.preventDefault();const r=c.getBoundingClientRect(),g=c.cloneNode(true);g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;z-index:90;transform:scale(1.08);box-shadow:0 12px 24px rgba(0,0,0,.25)`;g.className='chip';document.body.appendChild(g);c.style.opacity=.3;drag={c,g,dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,moved:false}});
 document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8)drag.moved=true;drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px'});
 const endDrag=e=>{if(!drag)return;const d=drag;drag=null;d.g.remove();d.c.style.opacity='';if(!M||!M.built)return;const i=+d.c.dataset.chip,from=d.c.dataset.from;
-if(!d.moved){if(from==='bank')M.built.push(i);else M.built.splice(M.built.indexOf(i),1)}
+if(!d.moved){}
 else{const el=document.elementFromPoint(e.clientX,e.clientY),line=el&&el.closest('#bline');M.built=M.built.filter(x=>x!==i);
  if(line){let pos=0;for(const k of line.querySelectorAll('[data-chip]')){if(+k.dataset.chip===i)continue;const r=k.getBoundingClientRect();if(e.clientY>r.bottom||(e.clientY>=r.top&&e.clientX>r.left+r.width/2))pos++}M.built.splice(pos,0,i)}}
 drawBuild()};
@@ -553,6 +567,7 @@ if(a==='fs'){const d=document.documentElement;try{(document.fullscreenElement?do
 if(a==='skip'){S.sTurn++;sel=null;save();rerender();return}
 if(a==='undo'){if(!undo.length){toast('Nothing to undo.');return}S=JSON.parse(undo.pop());sel=null;save();rerender();toast('↩ Undone');return}
 if(a==='results')return results();
+if(a==='mus'){if(musOn){musStop();musOff=true}else{musOff=false;musPlay()}return}
 if(a==='snd'){muted=!muted;try{localStorage.setItem('sl-muted',muted?'1':'0')}catch(e){}b.textContent=muted?'🔇 Sound':'🔊 Sound';if(!muted)SFX.chime();return}
 if(a==='dd-all'){DDW.forEach((w,i)=>DD[i]=w[1]);rerender();return}
 if(a==='dd-reset'){DD={};ddSel=null;rerender();return}

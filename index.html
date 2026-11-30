@@ -184,10 +184,14 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 .ddchip.sel{border-color:var(--blue);background:#e5ecff;transform:translateY(-4px)}
 .ddchip.bad{animation:shake .45s;border-color:var(--red)}
 .ddcols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr 1fr;gap:12px}
-.ddcol{border:4px dashed var(--c);border-radius:20px;overflow:hidden;background:#fff;min-height:260px;transition:transform .15s}
-.ddcol.hov,.ddcol.ready{border-style:solid;transform:translateY(-4px)}
-.ddhead{background:var(--c);color:#fff;text-align:center;font:600 clamp(20px,1.8vw,32px) Fredoka,Nunito,sans-serif;padding:8px}
-.ddbody{display:flex;flex-direction:column;gap:8px;padding:10px;align-items:stretch}
+.ddcol{display:flex;flex-direction:column;transition:transform .15s,filter .15s}
+.ddcol.hov,.ddcol.ready{transform:translateY(-6px);filter:drop-shadow(0 10px 14px color-mix(in srgb,var(--c) 45%,transparent))}
+.ddcol.hov .ddbody,.ddcol.ready .ddbody{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.ddroof{position:relative;height:clamp(64px,6vw,100px);margin:0 -6px}.ddroof svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ddchim{position:absolute;right:18%;top:12%;width:9%;height:38%;background:var(--c);border:3px solid var(--ink);border-bottom:0}
+.ddhead{position:absolute;left:0;right:0;bottom:6px;color:#fff;text-align:center;font:600 clamp(18px,1.6vw,30px) Fredoka,Nunito,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ddbody{display:flex;flex-direction:column;gap:8px;padding:12px 10px 0;align-items:stretch;flex:1;min-height:220px;background:color-mix(in srgb,var(--c) 7%,#fff);border:4px solid var(--c);border-top:0;border-radius:0 0 14px 14px;transition:background .15s}
+.dddoor{margin:auto auto 0;width:clamp(34px,3vw,52px);height:clamp(44px,4vw,68px);background:var(--c);border:3px solid var(--ink);border-bottom:0;border-radius:40px 40px 0 0;position:relative;flex:none}.dddoor:after{content:'';position:absolute;right:22%;top:52%;width:6px;height:6px;border-radius:50%;background:#ffc928}
 .ddin{background:var(--c);color:#fff;border-radius:12px;padding:6px 8px;text-align:center;font-size:clamp(17px,1.4vw,26px);font-weight:900;animation:in .3s}
 @media(max-width:900px){.ddcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .qans{font:700 clamp(30px,3.2vw,58px)/1.2 Fredoka,Nunito,system-ui,sans-serif;color:var(--green);margin:8px 0 18px}
@@ -449,7 +453,7 @@ const S3=[
 ()=>{const left=DDW.filter((w,i)=>DD[i]===undefined);const done=Object.keys(DD).length;
 return `<div class="slide" id="a2"><div class="split"><div><div class="pill">📋 Activity 2</div><div class="instr" style="margin:0">One student comes to the board. Drag a superlative into the right house.</div></div><div class="row" style="margin:0">${timerUI(180,'t2')}<button class="btn" data-act="dd-all">Show answers</button><button class="ghost" data-act="dd-reset">↺ Reset</button></div></div>
 <div class="ddbank" id="ddbank">${left.length?DDW.map((w,i)=>DD[i]===undefined?`<span class="ddchip" data-dd="${i}">${w[0]}</span>`:'').join(''):'<b class="big" style="color:var(--green)">All 11 done! 🎉</b>'}<span class="ddcount">${done} / 11</span></div>
-<div class="ddcols">${BOX.map(b=>`<div class="ddcol" data-col="${b[0]}" style="--c:${RC[b[0]]}"><div class="ddhead">${b[1]}</div><div class="ddbody">${DDW.map((w,i)=>DD[i]===b[0]?`<span class="ddin">${w[0]}</span>`:'').join('')}</div></div>`).join('')}</div></div>`}
+<div class="ddcols">${BOX.map(b=>`<div class="ddcol" data-col="${b[0]}" style="--c:${RC[b[0]]}"><div class="ddroof"><span class="ddchim"></span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 39 50 2 98 39Z" fill="${RC[b[0]]}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="ddhead">${b[1]}</div></div><div class="ddbody">${DDW.map((w,i)=>DD[i]===b[0]?`<span class="ddin">${w[0]}</span>`:'').join('')}<span class="dddoor"></span></div></div>`).join('')}</div></div>`}
 ];
 const sortUI=()=>{const cur=S.sTurn%S.nt,t=S.teams[cur],left=S.order.filter(i=>!S.placed.includes(i));
 return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swing':''}" style="--c:${t.c}">🙋 ${esc(t.n)}: one student, come to the board!</div><div class="instr" style="margin:0">1️⃣ Tap a word. 2️⃣ Tap the right box.</div></div>

@@ -354,12 +354,17 @@ const QS=[
 ['Build it','land animal | The elephant | the heaviest | is','The elephant is the heaviest land animal.','🐘'],
 ['Build it','planet | the biggest | is | Jupiter','Jupiter is the biggest planet.','🪐'],
 ['Build it','fish | is | The shark | the most dangerous','The shark is the most dangerous fish.','🦈'],
-['Build it','are | the prettiest | homes | The cave houses','The cave houses are the prettiest homes.','🪨']
+['Build it','are | the prettiest | homes | The cave houses','The cave houses are the prettiest homes.','🪨'],
+['Build it','the tallest | is | The giraffe | animal','The giraffe is the tallest animal.','🦒'],
+['Build it','food | the best | Pizza | is','Pizza is the best food.','🍕'],
+['Build it','mountain | the highest | Everest | is','Everest is the highest mountain.','🏔️'],
+['Build it','room | My bedroom | the nicest | is','My bedroom is the nicest room.','🛏️'],
+['Build it','person | The clown | the funniest | is','The clown is the funniest person.','🤡']
 ];
 const QC={'Build it':'#0f766e','Change it':'#2d55e0','Choose':'#8b4fe8','Fix it':'#e5383b','Complete':'#ef8a17','Make a sentence':'#12a874','World quiz':'#0e8fb5','From the text':'#c2417e','Monday check':'#17203d'};
-const POOL=[5,5,10,10,10,10,15,15,15,20,20,'steal','steal','gift','star'];
+const POOL=[5,5,5,10,10,10,10,10,15,15,15,15,20,20,20,'steal','steal','gift','star','star'];
 
-const KEY='superlatives-lesson-v14';
+const KEY='superlatives-lesson-v16';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle(POOL)});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -456,7 +461,7 @@ const S6=[
 
 ];
 const exitUI=()=>`<div class="slide center"><div class="pill">🎟️ Exit ticket</div><h1>Your turn to write!</h1><div class="tf"><div class="tfc" style="background:var(--blue)">1️⃣ Take a paper.</div><div class="tfc" style="background:var(--pink)">2️⃣ Write 2 sentences: What is the best home for you? Why?</div><div class="tfc" style="background:var(--green)">3️⃣ Use superlatives!</div></div><div class="big" style="font-size:clamp(22px,2vw,36px);margin-top:22px">Example: <mark>The best home for me is a villa. It is the most comfortable home.</mark></div><div style="color:var(--mute);margin-top:8px">Use: the …est · the …iest · the most … · the best / the worst</div><div style="margin-top:14px">${timerUI(180,'tx')}</div></div>`;
-const ST=[['Introduction',S0],['Warm-up',S1],['Pre-teaching',S2],['Reading',S3],['Board game',[sortUI]],['Post-teaching',[gameUI,exitUI]],['Closure',S6]];
+const ST=[['Introduction',S0],['Warm-up',S1],['Pre-teaching',S2],['Reading',S3],['Post-teaching',[gameUI,exitUI]],['Closure',S6]];
 let st=0,sl=0;
 
 function render(){clearTimers();

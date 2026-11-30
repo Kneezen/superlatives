@@ -476,7 +476,10 @@ function musUI(){const b=$('#musbtn');if(b)b.textContent=musOn?'🎵 Music: on':
 function musFail(){if(useFile)return;useFile=true;musOn=false;musUI();toast('🎵 No YouTube here. Press 🎵 Music and choose the Kalimba mp3.')}
 function ytLoad(){if(YTP)return;if(window.YT&&YT.Player)return ytMake();const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=musFail;document.head.appendChild(sc);window.onYouTubeIframeAPIReady=ytMake;setTimeout(()=>{if(!ytOk&&musOn)musFail()},8000)}
 function ytMake(){YTP=new YT.Player('ytp',{width:200,height:113,videoId:YTID,playerVars:{loop:1,playlist:YTID,controls:0,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{ytOk=true;e.target.setVolume(30);if(musOn)e.target.playVideo()},onError:musFail}})}
-function musPlay(){musOn=true;musUI();if(useFile){const a=$('#musaud');if(a.src){a.volume=.35;a.play().catch(()=>{})}else $('#musfile').click();return}if(ytOk)YTP.playVideo();else ytLoad()}
+let localTried=false;
+function musPlay(){musOn=true;musUI();const a=$('#musaud');
+if(!localTried){localTried=true;a.src='kalimba.mp3';a.volume=.35;a.onerror=()=>{a.onerror=null;a.removeAttribute('src');if(musOn)musPlay()};a.oncanplay=()=>{useFile=true;musUI()};a.play().then(()=>{useFile=true;musUI()}).catch(()=>{});return}
+if(useFile){const a=$('#musaud');if(a.src){a.volume=.35;a.play().catch(()=>{})}else $('#musfile').click();return}if(ytOk)YTP.playVideo();else ytLoad()}
 function musStop(){musOn=false;musUI();if(useFile)$('#musaud').pause();else if(ytOk)YTP.pauseVideo()}
 $('#musfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const a=$('#musaud');a.src=URL.createObjectURL(f);musOn=true;musUI();a.volume=.35;a.play().catch(()=>{})});
 function musAuto(){const quiz=st===4&&sl===0;if(quiz&&!musOn&&!musOff)musPlay();else if(!quiz&&musOn)musStop()}

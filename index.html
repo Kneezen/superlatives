@@ -239,7 +239,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 .turnbox::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3s infinite}
 @keyframes shine{60%,100%{left:130%}}
 .tile{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.g25 .tile{min-height:clamp(54px,7vh,96px);font-size:clamp(28px,2.8vw,52px)}.g25{gap:clamp(6px,.8vw,12px)}
+.g25 .tile{min-height:clamp(44px,5.6vh,84px);font-size:clamp(26px,2.5vw,46px)}.g25{gap:clamp(6px,.8vw,12px)}
 .tile:not(.used)::after{content:"";position:absolute;top:-50%;bottom:-50%;width:30%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(15deg);animation:shine 4s infinite}
 .tile:not(.used):hover{transform:translateY(-5px) rotate(-1.5deg) scale(1.04);box-shadow:0 12px 0 #172f8a}
 .tile.flip{animation:flip .38s ease-in forwards}
@@ -375,15 +375,20 @@ const QS=[
 ['Build it',"the | in my family | is | youngest | My little brother | person","My little brother is the youngest person in my family.",'👶'],
 ['Build it',"the easiest | English | subject | is | for me","English is the easiest subject for me.",'📗'],
 ['Build it',"the | most | boring | day | Sunday | is | for me","Sunday is the most boring day for me.",'😴'],
-['Build it',"the | biggest | city | in Turkey | is | Istanbul","Istanbul is the biggest city in Turkey.",'🌉']
+['Build it',"the | biggest | city | in Turkey | is | Istanbul","Istanbul is the biggest city in Turkey.",'🌉'],
+['Build it',"the | smartest | in our class | student | is | Zeynep","Zeynep is the smartest student in our class.",'🧠'],
+['Build it',"the | most | dangerous | animal | The lion | is","The lion is the most dangerous animal.",'🦁'],
+['Build it',"the | nicest | in my family | My mother | is | person","My mother is the nicest person in my family.",'👩'],
+['Build it',"the | sunniest | city | Antalya | is | in Turkey","Antalya is the sunniest city in Turkey.",'🏖️'],
+['Build it',"the | most | comfortable | room | in our house | is | My bedroom","My bedroom is the most comfortable room in our house.",'🛏️']
 ];
 const QC={'Build it':'#0f766e','Change it':'#2d55e0','Choose':'#8b4fe8','Fix it':'#e5383b','Complete':'#ef8a17','Make a sentence':'#12a874','World quiz':'#0e8fb5','From the text':'#c2417e','Monday check':'#17203d'};
 const POOL=[5,5,5,10,10,10,10,10,15,15,15,15,20,20,20,'steal','steal','gift','star','star'];
 
-const KEY='superlatives-lesson-v17';
+const KEY='superlatives-lesson-v18';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle((nt||5)>=5?POOL.concat([5,10,15,20,10]):POOL)});
-const NQ=()=>Math.min(S.nt*5,QS.length);
+const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle(POOL.concat([5,10,15,20,10,5,10,15,20,'steal']))});
+const NQ=()=>Math.min(30,QS.length);
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.teams||!S.nt||S.teams.length!==S.nt)S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};

@@ -239,6 +239,7 @@ mark{background:var(--yel);color:var(--ink);border-radius:10px;padding:0 .2em}
 .turnbox::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3s infinite}
 @keyframes shine{60%,100%{left:130%}}
 .tile{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.g25 .tile{min-height:clamp(54px,7vh,96px);font-size:clamp(28px,2.8vw,52px)}.g25{gap:clamp(6px,.8vw,12px)}
 .tile:not(.used)::after{content:"";position:absolute;top:-50%;bottom:-50%;width:30%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(15deg);animation:shine 4s infinite}
 .tile:not(.used):hover{transform:translateY(-5px) rotate(-1.5deg) scale(1.04);box-shadow:0 12px 0 #172f8a}
 .tile.flip{animation:flip .38s ease-in forwards}
@@ -369,14 +370,20 @@ const QS=[
 ['Build it',"the slowest | animal | is | The turtle","The turtle is the slowest animal.",'🐢'],
 ['Build it',"the | in Turkey | longest | is | river | The Kızılırmak","The Kızılırmak is the longest river in Turkey.",'🏞️'],
 ['Build it',"the | most | delicious | is | Baklava | dessert","Baklava is the most delicious dessert.",'🍰'],
-['Build it',"the | most | beautiful | season | Spring | is","Spring is the most beautiful season.",'🌸']
+['Build it',"the | most | beautiful | season | Spring | is","Spring is the most beautiful season.",'🌸'],
+['Build it',"the hottest | Summer | season | is","Summer is the hottest season.",'☀️'],
+['Build it',"the | in my family | is | youngest | My little brother | person","My little brother is the youngest person in my family.",'👶'],
+['Build it',"the easiest | English | subject | is | for me","English is the easiest subject for me.",'📗'],
+['Build it',"the | most | boring | day | Sunday | is | for me","Sunday is the most boring day for me.",'😴'],
+['Build it',"the | biggest | city | in Turkey | is | Istanbul","Istanbul is the biggest city in Turkey.",'🌉']
 ];
 const QC={'Build it':'#0f766e','Change it':'#2d55e0','Choose':'#8b4fe8','Fix it':'#e5383b','Complete':'#ef8a17','Make a sentence':'#12a874','World quiz':'#0e8fb5','From the text':'#c2417e','Monday check':'#17203d'};
 const POOL=[5,5,5,10,10,10,10,10,15,15,15,15,20,20,20,'steal','steal','gift','star','star'];
 
-const KEY='superlatives-lesson-v16';
+const KEY='superlatives-lesson-v17';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle(POOL)});
+const fresh=(nt)=>({nt:nt||5,teams:TEAMS.slice(0,nt||5).map(([n,c])=>({n,c,s:0})),order:shuffle(WORDS.map((_,i)=>i)),placed:[],sTurn:0,used:{},gTurn:0,pool:shuffle((nt||5)>=5?POOL.concat([5,10,15,20,10]):POOL)});
+const NQ=()=>Math.min(S.nt*5,QS.length);
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.teams||!S.nt||S.teams.length!==S.nt)S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -462,8 +469,8 @@ return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swin
 <div class="boxes">${BOX.map(b=>`<div class="box ${sel!==null?'ready':''}" data-box="${b[0]}" style="--c:${RC[b[0]]}" role="button" tabindex="0"><h3>${b[1]}</h3><div class="ex">${b[2]}</div><div class="placed">${S.placed.filter(i=>WORDS[i][2]===b[0]).map(i=>`<span>${WORDS[i][1]}</span>`).join('')}</div></div>`).join('')}</div>
 ${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="skip">⏭ Skip turn</button><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
 const gameUI=()=>{const cur=S.gTurn%S.nt,t=S.teams[cur];
-return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swing':''}" style="--c:${t.c}">🎯 ${esc(t.n)}: pick a number! <small style="opacity:.8;font-size:.6em">Round ${Math.min(Math.floor(S.gTurn/S.nt)+1,Math.ceil(QS.length/S.nt))} / ${Math.ceil(QS.length/S.nt)}</small></div><div class="instr" style="margin:0">One speaker. Beat the timer! No help! 🤫</div></div>
-<div class="grid20">${QS.map((q,i)=>{const u=S.used[i];if(u===undefined)return `<button class="tile" data-tile="${i}">${i+1}</button>`;if(u===-1)return `<button class="tile used miss" disabled>${i+1} ✗</button>`;return `<button class="tile used" style="--c:${S.teams[u].c}" disabled>${esc(S.teams[u].n)}</button>`}).join('')}</div>
+return `<div class="slide"><div class="split"><div class="turnbox ${turnFx?'swing':''}" style="--c:${t.c}">🎯 ${esc(t.n)}: pick a number! <small style="opacity:.8;font-size:.6em">Round ${Math.min(Math.floor(S.gTurn/S.nt)+1,Math.ceil(NQ()/S.nt))} / ${Math.ceil(NQ()/S.nt)}</small></div><div class="instr" style="margin:0">One speaker. Beat the timer! No help! 🤫</div></div>
+<div class="grid20${NQ()>20?' g25':''}">${QS.slice(0,NQ()).map((q,i)=>{const u=S.used[i];if(u===undefined)return `<button class="tile" data-tile="${i}">${i+1}</button>`;if(u===-1)return `<button class="tile used miss" disabled>${i+1} ✗</button>`;return `<button class="tile used" style="--c:${S.teams[u].c}" disabled>${esc(S.teams[u].n)}</button>`}).join('')}</div>
 ${scoreUI(cur)}<div class="tools"><button class="ghost" data-act="undo">↩ Undo</button><button class="ghost" data-act="results">🏆 Results</button><button class="ghost" data-act="reset">🔄 New game</button></div></div>`};
 const S6=[
 ()=>`<div class="slide center" id="c0"><div class="pill">🏁 Closure</div><h1>What have we learned today? 🤔</h1><div class="row"><button class="btn" data-show="c0">Show summary</button></div><div class="ans blk"><div class="sum">${RULES.map(r=>`<div class="sumc" style="--c:${RC[r.k]}"><h3>${r.n}</h3>${r.k==='irr'?'<p>good → better → <b>the best</b></p><p>bad → worse → <b>the worst</b></p>':`<p>${r.lad[0]} → ${r.lad[1]} →</p><p><b>${r.lad[2]}</b></p>`}</div>`).join('')}</div><div class="instr" style="margin-top:18px"><span>⭐ Don't forget: <b>the</b>!</span></div></div></div>`,
@@ -506,7 +513,7 @@ else{snap();S.sTurn++;SFX.bad();const w=document.querySelector(`[data-w="${i}"]`
 function modal(h){$('#mbox').innerHTML=`<button class="ghost mclose" data-m="x" aria-label="Close">✕</button>`+h;$('#ov').classList.add('on')}
 const closeM=()=>{$('#ov').classList.remove('on');clearTimers();M=null};
 const CB=10;
-function luck(){const me=S.teams[S.gTurn%S.nt],sc=S.teams.map(t=>t.s),mn=Math.min(...sc),mx=Math.max(...sc),free=S.pool.map((_,j)=>j).filter(j=>j!==M.i&&S.used[j]===undefined),sw=j=>{[S.pool[M.i],S.pool[j]]=[S.pool[j],S.pool[M.i]]};
+function luck(){const me=S.teams[S.gTurn%S.nt],sc=S.teams.map(t=>t.s),mn=Math.min(...sc),mx=Math.max(...sc),free=S.pool.map((_,j)=>j).filter(j=>j<NQ()&&j!==M.i&&S.used[j]===undefined),sw=j=>{[S.pool[M.i],S.pool[j]]=[S.pool[j],S.pool[M.i]]};
  if(S.gTurn>=S.nt&&me.s===mn&&mx-mn>=10&&S.pool[M.i]!=='steal'&&Math.random()<.6){const j=free.find(j=>S.pool[j]==='steal');if(j!==undefined)sw(j)}
  else if(me.s===mx&&mx>mn&&S.pool[M.i]==='steal'&&Math.random()<.6){const j=free.find(j=>typeof S.pool[j]==='number');if(j!==undefined)sw(j)}}
 function award(){luck();const me=S.teams[S.gTurn%S.nt];let v=S.pool[M.i];const cb=S.gTurn>=S.nt&&me.s===0;if(cb&&v==='gift')v=15;M.v=v;M.cb=cb;if(typeof v==='number')me.s+=v+(cb?CB:0);if(v==='star')me.s+=25+(cb?CB:0);if(v==='steal'&&cb)me.s+=CB}
@@ -522,7 +529,7 @@ if(M.ph==='p'){const v=M.v!==undefined?M.v:S.pool[M.i],cbx=M.cb?`<div class="cbk
 modal(h);if(M.ph==='p'&&!M.rv){M.rv=1;const v=M.v!==undefined?M.v:S.pool[M.i],me=S.teams[S.gTurn%S.nt];SFX.drum();setTimeout(()=>{if(!M)return;if(v==='steal'){SFX.steal()}else if(v==='star'){SFX.star();party()}else if(v==='gift'){SFX.reveal()}else{SFX.reveal();const sg=document.querySelector('.stage');if(sg){const r=sg.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.6,typeof v==='number'?60+v*4:80,[me.c,'#ffc928','#ffffff','#ff4f7e'],-Math.PI/2,1.2,1.1)}}},1500)}if(M.ph==='q'){runTimer(q[1].split(' | ').length>=6?23:20,$('#qt'));if(q[0]==='Build it'){M.toks=q[1].split(' | ');M.built=M.built||[];drawBuild()}}}
 const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
 function okOrders(q){const t=q[1].split(' | '),idx=t.map((_,i)=>i),T=o=>(o.map(i=>t[i]).join(' ')+'.').toLowerCase();const C=perm(idx).find(p=>T(p)===q[2].toLowerCase());if(!C)return[];const v=C.findIndex(i=>/^(is|are)$/.test(t[i]));const out=v<1?[C]:[C,[...C.slice(v+1),C[v],...C.slice(0,v)]];out.slice().forEach(o=>{const l=o[o.length-1];if(/^(in|at|for) /.test(t[l]))out.push([l,...o.slice(0,-1)])});const ex=(q[4]||[]).map(x=>x.toLowerCase());if(ex.length)perm(idx).forEach(p=>{if(ex.includes(T(p)))out.push(p)});return out.map(T)}
-function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Pizza|Gold|Cats|Math|Football|Baklava|Spring)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
+function sayIt(t,order){return order.map((i,k)=>{let w=t[i];if(k===0)return w[0].toUpperCase()+w.slice(1);return /^(The|A|My|This|Pizza|Gold|Cats|Math|Football|Baklava|Spring|Summer)(\s|$)/.test(w)?w[0].toLowerCase()+w.slice(1):w}).join(' ')+'.'}
 function drawBuild(){const w=$('#bwrap');if(!w||!M)return;const ch=(i,f)=>`<span class="chip" data-chip="${i}" data-from="${f}">${esc(M.toks[i])}</span>`;
 w.innerHTML=`<div class="bline" id="bline">${M.built.length?M.built.map(i=>ch(i,'line')).join(''):'<span class="bhint">Drag the words here</span>'}</div><div class="bbank" id="bbank">${M.toks.map((t,i)=>M.built.includes(i)?'':ch(i,'bank')).join('')}</div>`}
 function ddPlace(i,col){if(DDW[i][1]===col){DD[i]=col;ddSel=null;rerender();toast('✅ '+DDW[i][0]+' → '+BOX.find(b=>b[0]===col)[1],'good')}else{ddSel=null;rerender();const c=document.querySelector(`[data-dd="${i}"]`);if(c)c.classList.add('bad');toast('❌ Not this house. Try again!','bad')}}
@@ -568,8 +575,8 @@ if(m==='check'){if(M.built.length<M.toks.length){toast('Use all the words! 👆'
  if(ok){clearTimers();l.classList.add('good');toast('✅ Correct! Well done!','good');SFX.good();burstAt(l,90);setTimeout(()=>{if(!M)return;snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;award();M.ph='p';save();drawQ()},900)}
  else{l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad');toast('❌ Not yet. Try again!','bad');SFX.bad()}return}
 if(m==='yes'){SFX.good();snap();const v=S.pool[M.i],me=S.teams[S.gTurn%S.nt];S.used[M.i]=S.gTurn%S.nt;award();M.ph='p';save();drawQ();return}
-if(m==='no'){snap();S.used[M.i]=-1;S.gTurn++;save();closeM();turnFx=true;rerender();SFX.bad();toast('No points this time. Next team!','bad');if(Object.keys(S.used).length===QS.length)setTimeout(results,900);return}
-if(m==='next'){S.gTurn++;save();closeM();turnFx=true;rerender();SFX.whoosh();if(Object.keys(S.used).length===QS.length)results();return}
+if(m==='no'){snap();S.used[M.i]=-1;S.gTurn++;save();closeM();turnFx=true;rerender();SFX.bad();toast('No points this time. Next team!','bad');if(Object.keys(S.used).length===NQ())setTimeout(results,900);return}
+if(m==='next'){S.gTurn++;save();closeM();turnFx=true;rerender();SFX.whoosh();if(Object.keys(S.used).length===NQ())results();return}
 if(m==='reset-4'||m==='reset-5'){S=fresh(m==='reset-4'?4:5);undo=[];sel=null;save();closeM();rerender();toast('New game! All scores are 0.');return}
 const a=b.dataset.act;
 if(a==='fs'){const d=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()).catch(()=>{})}catch(err){}return}
